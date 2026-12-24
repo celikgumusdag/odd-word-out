@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+  Odd Word Out: static site, no bundler and no build step.
+  Every asset path is relative (./) so it works under a repo subpath on GitHub Pages.
+  Deployed by .github/workflows/pages.yml. If you move to Vite, set base: './' and upload dist/.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odd Word Out</title>
+<meta name="claude:search" content="A pass-and-play imposter party game, similar to Undercover, for three or more people sharing one phone. Each player secretly reads a word, one gets a different one, and the group discusses and votes. It has a dark card design, a discussion timer and an editable word bank.">
+<meta name="description" content="A pass-and-play imposter word game for 3 to 20 players and one phone.">
+<meta name="theme-color" content="#130f25">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Odd Word Out">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<!-- REPLACE these two URLs if your repo name or domain differs (social previews need absolute URLs) -->
+<meta property="og:url" content="https://celikgumusdag.github.io/odd-word-out/">
+<meta property="og:image" content="https://celikgumusdag.github.io/odd-word-out/icons/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Odd Word Out">
+<meta property="og:description" content="One word is different. Find who has it.">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<noscript><style>.splash{display:none}</style><p style="padding:32px;text-align:center">Odd Word Out needs JavaScript. Turn it on and reload the page.</p></noscript>
+<div class="splash" id="splash"><img src="./logo.png" alt="Odd Word Out logo" width="640" height="640" onerror="this.outerHTML='<h1>Odd Word Out</h1>'"><p id="ver"></p></div>
+<main id="app"></main>
+<dialog id="bank" aria-label="Word bank"></dialog>
+<p id="net" role="status" hidden>You’re offline. The game still works.</p>
+<script src="./app.js"></script>
+</body>
+</html>

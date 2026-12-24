@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Raise the patch number
+        if: github.event_name == 'push'
+        run: |
+          old=$(grep -oP '^Version: \K\d+\.\d+\.\d+' README.md)
+          new=$(echo "$old" | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')
+          sed -i "s/^Version: $old/Version: $new/" README.md
+          sed -i "s/const VERSION = \"[0-9.]*\"/const VERSION = \"$new\"/" app.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: release v$new [skip ci]"
+          git push
+  deploy:
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5
