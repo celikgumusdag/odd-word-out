@@ -1,0 +1,14 @@
+.result-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.result-screen .card {
+  flex: 1;
+}
+
+.result-screen .face p {
+  color: var(--on);
+}

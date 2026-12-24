@@ -1,0 +1,128 @@
+.bank-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+  text-align: left;
+}
+
+.bank-screen header,
+.bank-screen h2 {
+  text-align: center;
+}
+
+.bank-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bank-editor label {
+  color: var(--mute);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.bank-editor .row {
+  margin-top: 2px;
+}
+
+#bank-status {
+  min-height: 1.45em;
+  text-align: center;
+}
+
+#bank-status:empty {
+  display: none;
+}
+
+#bank-status button {
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+}
+
+#word-list {
+  flex: 1 0 auto;
+}
+
+#word-list li {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  list-style: none;
+}
+
+#word-list li.delete-swipe {
+  background: var(--red);
+}
+
+#word-list li.edit-swipe {
+  background: #6d4aff;
+}
+
+#word-list li.delete-swipe::before,
+#word-list li.edit-swipe::after {
+  position: absolute;
+  top: 50%;
+  font-size: 1.4rem;
+  translate: 0 -50%;
+}
+
+#word-list li.delete-swipe::before {
+  left: 20px;
+  content: "🗑️";
+}
+
+#word-list li.edit-swipe::after {
+  right: 20px;
+  content: "✏️";
+}
+
+.word-pair-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.word-pair-card span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.word-pair-card small {
+  display: block;
+  color: var(--mute);
+}
+
+.word-pair-card button {
+  min-height: 48px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+}
+
+.bank-footer {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0 calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  text-align: center;
+}

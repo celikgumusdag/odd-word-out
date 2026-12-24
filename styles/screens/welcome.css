@@ -1,0 +1,18 @@
+.welcome-screen {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.welcome-logo {
+  width: min(82vw, 340px);
+  height: auto;
+}

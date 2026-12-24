@@ -1,0 +1,18 @@
+.discussion-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.discussion-screen h1 {
+  font-size: 2rem;
+}
+
+.timer-card {
+  flex: 1;
+}
+
+.timer-options {
+  width: 100%;
+}

@@ -1,0 +1,26 @@
+<section class="bank-screen">
+  <header>
+    <h1>Manage word bank</h1>
+    <p>Add related word pairs. Most players receive the first word; the imposter receives the second.</p>
+  </header>
+  <div class="bank-editor">
+    <label for="correct-word">Correct word (most players)</label>
+    <input id="correct-word" type="text" autocomplete="off">
+    <label for="imposter-word">Imposter word</label>
+    <input id="imposter-word" type="text" autocomplete="off">
+    <div class="row">
+      <button id="save-word" class="main" type="button">Add word</button>
+      <button id="cancel-edit" type="button" hidden>Cancel edit</button>
+    </div>
+  </div>
+  <p id="bank-status" role="status"></p>
+  <h2 id="word-bank-count">Word bank (0)</h2>
+  <ul id="word-list" aria-label="Word pairs"></ul>
+  <footer class="bank-footer">
+    <div class="row">
+      <button id="delete-all" class="danger" type="button">Delete all</button>
+      <button id="reset-defaults" type="button">Reset to defaults</button>
+    </div>
+    <button id="save-and-go-back" class="main" type="button">✓ Save and go back</button>
+  </footer>
+</section>

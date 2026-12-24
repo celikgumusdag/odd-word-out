@@ -1,0 +1,10 @@
+.word-reveal-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.word-reveal-screen .card {
+  flex: 1;
+}

@@ -1,0 +1,21 @@
+.word-selector-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.word-selector-screen .card {
+  flex: 1;
+}
+
+button.stop {
+  border-color: #ff6b7d;
+  background: #c9243f linear-gradient(#73101f, #73101f) no-repeat 0 0 / 0 100%;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}

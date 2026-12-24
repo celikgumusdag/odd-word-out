@@ -1,0 +1,17 @@
+<section class="player-selector">
+  <header>
+    <h1>Odd Word Out</h1>
+    <p class="intro">Everyone gets a secret word.<br>One person’s is different. Talk, vote and find them.</p>
+  </header>
+  <div class="card player-count-card">
+    <h2>How many players?</h2>
+    <div id="player-count" class="big" aria-live="polite"></div>
+    <div class="row step">
+      <button id="decrease-players" type="button" aria-label="Fewer players">−</button>
+      <button id="increase-players" type="button" aria-label="More players">+</button>
+    </div>
+  </div>
+  <p id="empty-bank-message" hidden>Your word bank is empty. Add a word to start.</p>
+  <button id="start-round" class="main" type="button">Start round</button>
+  <button id="manage-word-bank" class="alt" type="button">Manage word bank</button>
+</section>
