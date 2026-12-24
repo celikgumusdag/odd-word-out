@@ -12,7 +12,7 @@ Everyone gets a secret word. One person’s is different. Talk, vote and find th
 
 </div>
 
-Version: 1.3.0
+Version: 1.3.1
 
 ## Contents
 

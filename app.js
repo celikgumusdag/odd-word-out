@@ -257,7 +257,7 @@ function renderBank(editing = -1, message = "", undo) {
 dlg.onclose = setup;
 
 // The version lives in README.md; this constant covers offline and file:// use
-const VERSION = "1.3.0";
+const VERSION = "1.3.1";
 const ver = document.getElementById("ver"), splash = document.getElementById("splash");
 ver.textContent = "v" + VERSION;
 fetch("README.md", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
