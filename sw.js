@@ -50,7 +50,7 @@ self.addEventListener("activate", e => e.waitUntil(Promise.all([
 self.addEventListener("fetch", e => {
   const { request } = e;
   if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
-  e.respondWith(fetch(request).then(res => {
+  e.respondWith(fetch(request, { cache: "no-cache" }).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(request, copy)); }
     return res;
   }).catch(() => caches.match(request, { ignoreSearch: true })));
