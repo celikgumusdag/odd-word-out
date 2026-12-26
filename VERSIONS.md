@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.13** | Move version notes to VERSIONS.md and shorten the README | [compare](https://github.com/celikgumusdag/odd-word-out/compare/beeba91...5dfb8b8) |
 | **1.3.12** | Larger badges | [compare](https://github.com/celikgumusdag/odd-word-out/compare/fd7d912...32abb02) |
 | **1.3.11** | A Play button that is really bigger | [compare](https://github.com/celikgumusdag/odd-word-out/compare/bb9f77f...d345389) |
 | **1.3.10** | Bigger Play button | [compare](https://github.com/celikgumusdag/odd-word-out/compare/8a3b821...84721f6) |
