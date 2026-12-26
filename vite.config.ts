@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
-import { defineConfig } from 'vite';
+import { transformWithOxc } from 'vite';
+import { defineConfig } from 'vitest/config';
 import pkg from './package.json' with { type: 'json' };
 
 /**
@@ -12,25 +13,22 @@ function serviceWorker(): Plugin {
   return {
     name: 'service-worker',
     apply: 'build',
-    generateBundle(_options, bundle) {
+    async generateBundle(_options, bundle) {
       const publicFiles = readdirSync('public', { recursive: true, withFileTypes: true })
         .filter((entry) => entry.isFile())
         .map((entry) => `${entry.parentPath}/${entry.name}`.replace(/^public\//, ''));
       const assets = [...new Set(['', 'index.html', ...Object.keys(bundle), ...publicFiles])]
         .sort()
         .map((file) => `./${file}`);
-      const source = readFileSync('src/sw.js', 'utf8');
+      const source = readFileSync('src/sw/sw.ts', 'utf8');
       const hash = createHash('sha256')
         .update(source + assets.join() + pkg.version)
         .digest('hex')
         .slice(0, 8);
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sw.js',
-        source: source
-          .replace('__CACHE__', `oww-${hash}`)
-          .replace('self.__ASSETS__', JSON.stringify(assets)),
+      const { code } = await transformWithOxc(source, 'sw.ts', {
+        define: { __CACHE__: JSON.stringify(`oww-${hash}`), __ASSETS__: JSON.stringify(assets) },
       });
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source: code });
     },
   };
 }
@@ -42,4 +40,5 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   // Keeps the CSS readable for iPhones older than the Vite default.
   build: { cssTarget: 'safari15' },
+  test: { include: ['tests/unit/**/*.test.ts'], passWithNoTests: true },
 });
