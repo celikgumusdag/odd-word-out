@@ -7,8 +7,6 @@
 <p align="center">
   <a href="https://github.com/celikgumusdag/odd-word-out/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/celikgumusdag/odd-word-out?label=Version&amp;color=f59e0b" alt="Version"></a>
   <a href="#versions"><img src="https://img.shields.io/badge/Version_notes-8b5bd1" alt="Version notes"></a>
-  <a href="https://github.com/celikgumusdag/odd-word-out/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/odd-word-out/test.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI status"></a>
-  <a href="https://github.com/celikgumusdag/odd-word-out/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/odd-word-out/deploy.yml?branch=main&amp;label=Deploy&amp;logo=githubactions&amp;logoColor=white" alt="Deploy status"></a>
 </p>
 
 <p align="center">
@@ -18,6 +16,14 @@
 
 <p align="center">
   <a href="https://celikgumusdag.github.io/odd-word-out/"><img src="https://img.shields.io/badge/%E2%96%B6_Play_it-2ea44f" alt="Play it" height="28"></a>
+</p>
+
+<p align="center">
+  <br>
+  <a href="https://github.com/celikgumusdag/odd-word-out/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/odd-word-out/test.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI status"></a>
+  <a href="https://github.com/celikgumusdag/odd-word-out/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/odd-word-out/deploy.yml?branch=main&amp;label=Deploy&amp;logo=githubactions&amp;logoColor=white" alt="Deploy status"></a>
+  <br>
+  <br>
 </p>
 
 <p align="center">
