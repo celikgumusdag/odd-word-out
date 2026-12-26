@@ -122,6 +122,7 @@ npm run dev
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.9** | CI and Deploy badges under the Play button | [compare](https://github.com/celikgumusdag/odd-word-out/compare/503c5a8...a0acf2e) |
 | **1.3.8** | Status badges on top, a Play button, contributing and requirements pages | [compare](https://github.com/celikgumusdag/odd-word-out/compare/307bda0...3a728e9) |
 | **1.3.7** | One page layout for every project, with automatic version notes | [compare](https://github.com/celikgumusdag/odd-word-out/compare/f956703...83d8de1) |
 | **1.3.6** | Tests and deployment run separately. Automatic versions and live badges | [compare](https://github.com/celikgumusdag/odd-word-out/compare/6511ac9...015c872) |
