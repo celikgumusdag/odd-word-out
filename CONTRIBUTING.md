@@ -12,4 +12,4 @@
 - Behaviour shared by screens belongs in `src/components`.
 - A new screen needs a class in `src/screens`, a template, a stylesheet, and an entry in `ScreenName` and `src/app/screens.ts`.
 
-Please don't edit version numbers; the deployment workflow does that.
+Please don't edit version numbers; the Deploy workflow does that and writes the version notes from your commit messages.
