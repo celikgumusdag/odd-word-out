@@ -1,0 +1,18 @@
+{
+  "name": "odd-word-out",
+  "version": "1.3.4",
+  "private": true,
+  "description": "Pass-and-play imposter word game for 3 to 20 players and one phone",
+  "license": "MIT",
+  "author": "Çelik Gümüşdağ <celikgumusdag@gmail.com>",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

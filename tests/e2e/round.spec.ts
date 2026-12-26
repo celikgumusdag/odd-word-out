@@ -1,0 +1,87 @@
+import { button, expect, openPlayerSelector, tapWhenUnlocked, test } from './fixtures';
+
+test('plays a full round and reveals the one player with a different word', async ({ game }) => {
+  await openPlayerSelector(game);
+  await button(game, 'Fewer players').click();
+  await button(game, 'Start round').click();
+
+  const words: string[] = [];
+  for (let player = 1; player <= 3; player++) {
+    await expect(game.getByText(`Player ${player} of 3`)).toBeVisible();
+    await expect(button(game, 'Reveal my word')).toBeDisabled();
+    await tapWhenUnlocked(game, 'Reveal my word');
+    await expect(game.getByText(`Player ${player}, your word is`)).toBeVisible();
+    words.push(await game.locator('#secret-word').innerText());
+    await tapWhenUnlocked(game, 'Next');
+  }
+
+  await button(game, 'Reveal imposter').click();
+  const imposter = Number((await game.locator('#imposter-player').innerText()).split(' ')[1]) - 1;
+  const theirs = await game.locator('#imposter-word').innerText();
+  const everyone = await game.locator('#correct-word').innerText();
+  expect(words).toEqual(words.map((_, index) => (index === imposter ? theirs : everyone)));
+
+  await tapWhenUnlocked(game, 'Play again');
+  await expect(game.getByText('Player 1 of 3')).toBeVisible();
+});
+
+test('keeps the player count between 3 and 20', async ({ game }) => {
+  await openPlayerSelector(game);
+  await button(game, 'Fewer players').click();
+  await expect(button(game, 'Fewer players')).toBeDisabled();
+  for (let count = 3; count < 20; count++) await button(game, 'More players').click();
+  await expect(game.locator('#player-count')).toHaveText('20');
+  await expect(button(game, 'More players')).toBeDisabled();
+});
+
+test('cancels a round only when the button is held for five seconds', async ({ game }) => {
+  await openPlayerSelector(game);
+  await button(game, 'Start round').click();
+  const cancel = game.locator('#cancel-round');
+
+  await cancel.focus();
+  await game.keyboard.down('Enter');
+  await game.clock.runFor(2000);
+  await expect(cancel).toHaveText(/Cancelling\.\. \d/);
+  await game.keyboard.up('Enter');
+  await expect(cancel).toHaveText('Cancel Round');
+
+  await game.keyboard.down('Enter');
+  await game.clock.runFor(5200);
+  await expect(game.getByText('How many players?')).toBeVisible();
+});
+
+test('hides the secret word when the app goes to the background', async ({ game }) => {
+  await openPlayerSelector(game);
+  await button(game, 'Start round').click();
+  await tapWhenUnlocked(game, 'Reveal my word');
+  await expect(game.locator('#secret-word')).toBeVisible();
+
+  await game.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(button(game, 'Reveal my word')).toBeVisible();
+  await expect(game.locator('#secret-word')).toHaveCount(0);
+});
+
+test('runs, pauses and finishes the discussion timer', async ({ game }) => {
+  await openPlayerSelector(game);
+  await button(game, 'Fewer players').click();
+  await button(game, 'Start round').click();
+  for (let player = 0; player < 3; player++) {
+    await tapWhenUnlocked(game, 'Reveal my word');
+    await tapWhenUnlocked(game, 'Next');
+  }
+  const display = game.locator('#timer-display');
+  await button(game, '1 min').click();
+  await expect(display).toHaveText('1:00');
+  await button(game, 'Start timer').click();
+  await game.clock.runFor(5000);
+  await button(game, 'Pause timer').click();
+  await expect(display).toHaveText(/0:5\d/);
+  await button(game, 'Resume timer').click();
+  await game.clock.runFor(61_000);
+  await expect(display).toHaveText('Time’s up!');
+  await expect(button(game, 'Restart timer')).toBeVisible();
+});
