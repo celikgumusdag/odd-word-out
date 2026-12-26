@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/celikgumusdag/odd-word-out/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/celikgumusdag/odd-word-out?label=Version&amp;color=f59e0b&amp;style=for-the-badge" alt="Version"></a>
-  <a href="#versions"><img src="https://img.shields.io/badge/Version_notes-8b5bd1?style=for-the-badge" alt="Version notes"></a>
+  <a href="https://github.com/celikgumusdag/odd-word-out/blob/main/VERSIONS.md"><img src="https://img.shields.io/badge/Version_notes-8b5bd1?style=for-the-badge" alt="Version notes"></a>
 </p>
 
 <p align="center">
@@ -118,41 +118,6 @@ npm run dev
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Browser tests (Playwright; run `npx playwright install chromium` once) |
 
-## Versions
-
-| Version | What changed | Code |
-| :---: | :--- | :---: |
-| **1.3.12** | Larger badges | [compare](https://github.com/celikgumusdag/odd-word-out/compare/fd7d912...32abb02) |
-| **1.3.11** | A Play button that is really bigger | [compare](https://github.com/celikgumusdag/odd-word-out/compare/bb9f77f...d345389) |
-| **1.3.10** | Bigger Play button | [compare](https://github.com/celikgumusdag/odd-word-out/compare/8a3b821...84721f6) |
-| **1.3.9** | CI and Deploy badges under the Play button | [compare](https://github.com/celikgumusdag/odd-word-out/compare/503c5a8...a0acf2e) |
-| **1.3.8** | Status badges on top, a Play button, contributing and requirements pages | [compare](https://github.com/celikgumusdag/odd-word-out/compare/307bda0...3a728e9) |
-| **1.3.7** | One page layout for every project, with automatic version notes | [compare](https://github.com/celikgumusdag/odd-word-out/compare/f956703...83d8de1) |
-| **1.3.6** | Tests and deployment run separately. Automatic versions and live badges | [compare](https://github.com/celikgumusdag/odd-word-out/compare/6511ac9...015c872) |
-| **1.3.5** | Rebuilt with TypeScript modules and tests. No change to the game | [compare](https://github.com/celikgumusdag/odd-word-out/compare/b25112a...575673e) |
-| **1.3.4** | Always loads the newest files | [compare](https://github.com/celikgumusdag/odd-word-out/compare/e34bb9f...8e8831e) |
-| **1.3.3** | The page no longer zooms by accident on phones | [compare](https://github.com/celikgumusdag/odd-word-out/compare/89318da...2ae9aea) |
-| **1.3.2** | Shared styles and one stylesheet per screen | [compare](https://github.com/celikgumusdag/odd-word-out/compare/6e9299d...c328818) |
-| **1.3.1** | First release | [code](https://github.com/celikgumusdag/odd-word-out/tree/6e9299d) |
-
-`package.json` holds the version, and the badge at the top reads it from there. You do not have to do anything for a new version:
-
-- Every deployment raises the last number by one and adds a row to this table from the commit messages. It does so in a commit of its own, so run `git pull` before your next push.
-- For a bigger step, run `npm version minor --no-git-tag-version` (or `major`) and commit it. The deployment then keeps that number.
-
-## Publish on GitHub Pages
-
-Two separate workflows handle every push to `main`:
-
-| Workflow | What it does |
-| :--- | :--- |
-| `.github/workflows/test.yml` | Lint, types, unit and browser tests. Also runs on pull requests |
-| `.github/workflows/deploy.yml` | Starts once Test has passed: raises the version, builds and publishes to GitHub Pages |
-
-Nothing is published if a check fails. To publish `main` again without a new version, run Deploy by hand from the Actions tab.
-
-Pages needs **GitHub Actions** chosen under Settings → Pages.
-
 ## How it works
 
 The game is plain TypeScript with no UI framework, built with Vite. Dependencies point inwards: screens use components and the domain, and the domain knows nothing about the DOM.
@@ -191,11 +156,3 @@ public/           # Icons, logo and web app manifest
 tests/unit/       # Vitest
 tests/e2e/        # Playwright
 ```
-
-## Contributing
-
-Bug reports and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-[MIT](LICENSE)
