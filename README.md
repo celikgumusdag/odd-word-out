@@ -4,9 +4,12 @@
 
 # Odd Word Out
 
-[![CI and deploy](https://github.com/celikgumusdag/odd-word-out/actions/workflows/pages.yml/badge.svg)](https://github.com/celikgumusdag/odd-word-out/actions/workflows/pages.yml)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
-![No framework](https://img.shields.io/badge/framework-none-success)
+[![CI status](https://img.shields.io/github/actions/workflow/status/celikgumusdag/odd-word-out/test.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/celikgumusdag/odd-word-out/actions/workflows/test.yml)
+[![Deploy status](https://img.shields.io/github/actions/workflow/status/celikgumusdag/odd-word-out/deploy.yml?branch=main&label=Deploy&logo=githubactions&logoColor=white)](https://github.com/celikgumusdag/odd-word-out/actions/workflows/deploy.yml)
+[![Version](https://img.shields.io/github/package-json/v/celikgumusdag/odd-word-out?label=version&color=f59e0b)](https://github.com/celikgumusdag/odd-word-out/commits/main)
+![No UI framework](https://img.shields.io/badge/framework-none-success)
+[![Vite version](https://img.shields.io/github/package-json/dependency-version/celikgumusdag/odd-word-out/dev/vite?label=Vite&logo=vite&logoColor=white&color=646cff)](https://vite.dev)
+[![TypeScript version](https://img.shields.io/github/package-json/dependency-version/celikgumusdag/odd-word-out/dev/typescript?label=TypeScript&logo=typescript&logoColor=white&color=3178c6)](https://www.typescriptlang.org)
 
 **A pass-and-play word game for 3–20 people sharing one phone.**
 
@@ -15,8 +18,6 @@ Everyone receives a secret word. One player gets a different word. Give clues, d
 [**Play Odd Word Out**](https://celikgumusdag.github.io/odd-word-out/) · Created by [@celikgumusdag](https://github.com/celikgumusdag)
 
 </div>
-
-Version: 1.3.5
 
 ## Contents
 
@@ -60,7 +61,7 @@ The game can be played without a timer, or the group can use the discussion time
 - A press-and-hold cancel control helps prevent accidentally ending a round.
 - Installable as a web app in supported browsers.
 - Works offline after the app has been loaded and its files cached by the browser.
-- No build step or third-party JavaScript dependencies.
+- No third-party JavaScript in the game itself.
 
 ## Screenshots
 
@@ -122,7 +123,14 @@ The page loads its display font from Google Fonts when a network connection is a
 
 ## Deployment
 
-Every push to `main` runs [the workflow](.github/workflows/pages.yml): lint, type check, unit and browser tests, then a patch version bump, a production build and the GitHub Pages deployment. Nothing is published if a check fails. Pull requests run the checks only.
+Two separate workflows handle every push to `main`:
+
+| Workflow | What it does |
+| :--- | :--- |
+| [Test](.github/workflows/test.yml) | Lint, types, unit and browser tests. Also runs on pull requests |
+| [Deploy](.github/workflows/deploy.yml) | Starts once Test has passed: raises the patch version, builds and publishes to GitHub Pages |
+
+Nothing is published if a check fails. To publish `main` again without a new version, run Deploy by hand from the Actions tab.
 
 To deploy a fork, enable GitHub Pages in the repository settings and select **GitHub Actions** as the source.
 
@@ -171,7 +179,7 @@ Bug reports and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md
 
 ## Versioning
 
-Versions use [Semantic Versioning](https://semver.org/). The current version is listed near the top of this file. The deployment workflow automatically increments the patch version (here and in `package.json`) on pushes to `main`; update the major or minor version manually when preparing a corresponding release.
+Versions use [Semantic Versioning](https://semver.org/). `package.json` holds the version, and the badge at the top reads it from there. Each deployment raises the last number by one (1.0.1, 1.0.2, 1.0.3) in a commit of its own, so run `git pull` before your next push. For a bigger step, run `npm version minor --no-git-tag-version` (or `major`) and commit; the deployment then adds its patch step on top.
 
 ## License
 
