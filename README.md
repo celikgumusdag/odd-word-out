@@ -95,7 +95,7 @@ There is no account system or game backend. Player counts, words, and round assi
 
 The page loads its display font from Google Fonts when a network connection is available; a system font is used as a fallback. The game itself does not depend on that font being available.
 
-## Run it
+## Local development
 
 See [REQUIREMENTS.md](REQUIREMENTS.md) for everything you need.
 
@@ -118,7 +118,7 @@ npm run dev
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Browser tests (Playwright; run `npx playwright install chromium` once) |
 
-## How it works
+## Architecture
 
 The game is plain TypeScript with no UI framework, built with Vite. Dependencies point inwards: screens use components and the domain, and the domain knows nothing about the DOM.
 
