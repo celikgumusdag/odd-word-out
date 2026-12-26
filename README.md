@@ -122,6 +122,7 @@ npm run dev
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.12** | Larger badges | [compare](https://github.com/celikgumusdag/odd-word-out/compare/fd7d912...32abb02) |
 | **1.3.11** | A Play button that is really bigger | [compare](https://github.com/celikgumusdag/odd-word-out/compare/bb9f77f...d345389) |
 | **1.3.10** | Bigger Play button | [compare](https://github.com/celikgumusdag/odd-word-out/compare/8a3b821...84721f6) |
 | **1.3.9** | CI and Deploy badges under the Play button | [compare](https://github.com/celikgumusdag/odd-word-out/compare/503c5a8...a0acf2e) |
