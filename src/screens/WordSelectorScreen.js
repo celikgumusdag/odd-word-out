@@ -1,8 +1,10 @@
+import styles from "../styles/screens/word-selector.css?inline";
+import template from "../templates/word-selector.html?raw";
 import { Screen } from "../Screen.js";
 
 export class WordSelectorScreen extends Screen {
   constructor(app) {
-    super(app, "./pages/word-selector.html", "./styles/screens/word-selector.css");
+    super(app, template, styles);
     this.isPrivateScreen = true;
     this.cancelInterval = null;
     this.lockTimer = null;

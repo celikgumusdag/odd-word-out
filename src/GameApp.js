@@ -22,7 +22,8 @@ export class GameApp {
     this.version = version;
     this.state = new GameState();
     this.root = document.getElementById("app");
-    this.screenStylesheet = document.getElementById("screen-stylesheet");
+    // Appended at run time so it always follows the shared stylesheet in the cascade.
+    this.screenStyle = document.head.appendChild(document.createElement("style"));
     this.netStatus = document.getElementById("net");
     this.currentScreen = null;
     this.installPrompt = null;
@@ -47,23 +48,12 @@ export class GameApp {
   show(screen) {
     if (this.currentScreen) this.currentScreen.destroy();
     this.currentScreen = screen;
-    this.root.setAttribute("aria-busy", "true");
-    screen.mount().then(() => {
-      if (this.currentScreen === screen) this.root.removeAttribute("aria-busy");
-    }).catch(error => {
-      if (this.currentScreen !== screen) return;
-      console.error("Unable to load screen.", error);
-      const message = document.createElement("p");
-      message.setAttribute("role", "alert");
-      message.textContent = `Unable to load this screen: ${error.message}`;
-      this.root.replaceChildren(message);
-      this.root.removeAttribute("aria-busy");
-    });
+    screen.mount();
     window.scrollTo(0, 0);
   }
 
-  setStylesheet(path) {
-    this.screenStylesheet.href = path;
+  setStyles(styles) {
+    this.screenStyle.textContent = styles;
   }
 
   requestInstall() {

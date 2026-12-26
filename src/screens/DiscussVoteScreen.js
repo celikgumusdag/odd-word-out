@@ -1,9 +1,11 @@
+import styles from "../styles/screens/discuss-vote.css?inline";
+import template from "../templates/discuss-vote.html?raw";
 import { AudioManager } from "../AudioManager.js";
 import { Screen } from "../Screen.js";
 
 export class DiscussVoteScreen extends Screen {
   constructor(app) {
-    super(app, "./pages/discuss-vote.html", "./styles/screens/discuss-vote.css");
+    super(app, template, styles);
     this.audio = new AudioManager();
     this.totalSeconds = 180;
     this.secondsLeft = this.totalSeconds;

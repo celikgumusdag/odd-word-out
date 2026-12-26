@@ -1,15 +1,37 @@
-name: Deploy to GitHub Pages
+name: CI and deploy
+
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
+
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck --if-present
+      - run: npm test --if-present
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
   version:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -20,14 +42,15 @@ jobs:
       - name: Raise the patch number
         if: github.event_name == 'push'
         run: |
-          old=$(grep -oP '^Version: \K\d+\.\d+\.\d+' README.md)
-          new=$(echo "$old" | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')
+          old=$(node -p "require('./package.json').version")
+          npm version patch --no-git-tag-version
+          new=$(node -p "require('./package.json').version")
           sed -i "s/^Version: $old/Version: $new/" README.md
-          sed -i "s/const VERSION = \"[0-9.]*\"/const VERSION = \"$new\"/" app.js
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "chore: release v$new [skip ci]"
           git push
+
   deploy:
     needs: version
     runs-on: ubuntu-latest
@@ -42,9 +65,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v5

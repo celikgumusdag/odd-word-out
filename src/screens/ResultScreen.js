@@ -1,8 +1,10 @@
+import styles from "../styles/screens/result.css?inline";
+import template from "../templates/result.html?raw";
 import { Screen } from "../Screen.js";
 
 export class ResultScreen extends Screen {
   constructor(app) {
-    super(app, "./pages/result.html", "./styles/screens/result.css");
+    super(app, template, styles);
     this.lockTimer = null;
   }
 

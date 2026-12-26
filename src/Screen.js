@@ -1,24 +1,16 @@
 export class Screen {
-  constructor(app, templatePath, stylesheetPath) {
+  constructor(app, template, styles) {
     this.app = app;
-    this.templatePath = templatePath;
-    this.stylesheetPath = stylesheetPath;
+    this.template = template;
+    this.styles = styles;
     this.isPrivateScreen = false;
   }
 
-  async mount() {
-    const response = await fetch(this.templatePath);
-    if (!response.ok) {
-      throw new Error(`Request for ${this.templatePath} failed with status ${response.status}.`);
-    }
-
-    const markup = await response.text();
-    if (this.app.currentScreen !== this) return;
-
+  mount() {
     const template = document.createElement("template");
-    template.innerHTML = markup;
+    template.innerHTML = this.template;
     this.app.root.replaceChildren(template.content.cloneNode(true));
-    this.app.setStylesheet(this.stylesheetPath);
+    this.app.setStyles(this.styles);
     this.onMount();
   }
 

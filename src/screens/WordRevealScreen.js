@@ -1,8 +1,10 @@
+import styles from "../styles/screens/word-reveal.css?inline";
+import template from "../templates/word-reveal.html?raw";
 import { Screen } from "../Screen.js";
 
 export class WordRevealScreen extends Screen {
   constructor(app) {
-    super(app, "./pages/word-reveal.html", "./styles/screens/word-reveal.css");
+    super(app, template, styles);
     this.isPrivateScreen = true;
     this.lockTimer = null;
   }

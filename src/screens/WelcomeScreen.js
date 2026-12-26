@@ -1,8 +1,10 @@
+import styles from "../styles/screens/welcome.css?inline";
+import template from "../templates/welcome.html?raw";
 import { Screen } from "../Screen.js";
 
 export class WelcomeScreen extends Screen {
   constructor(app) {
-    super(app, "./pages/welcome.html", "./styles/screens/welcome.css");
+    super(app, template, styles);
   }
 
   onMount() {

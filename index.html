@@ -1,9 +1,4 @@
 <!doctype html>
-<!--
-  Odd Word Out: static site, no bundler and no build step.
-  Every asset path is relative (./) so it works under a repo subpath on GitHub Pages.
-  Deployed by .github/workflows/pages.yml. If you move to Vite, set base: './' and upload dist/.
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -29,13 +24,12 @@
 <meta property="og:description" content="One word is different. Find who has it.">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles/base.css">
-<link id="screen-stylesheet" rel="stylesheet" href="./styles/screens/welcome.css">
+<link rel="stylesheet" href="./src/styles/base.css">
 </head>
 <body>
 <noscript><p style="padding:32px;text-align:center">Odd Word Out needs JavaScript. Turn it on and reload the page.</p></noscript>
 <main id="app"></main>
 <p id="net" role="status" hidden>You’re offline. The game still works.</p>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>

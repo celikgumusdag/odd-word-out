@@ -1,8 +1,10 @@
+import styles from "../styles/screens/player-selector.css?inline";
+import template from "../templates/player-selector.html?raw";
 import { Screen } from "../Screen.js";
 
 export class PlayerSelectorScreen extends Screen {
   constructor(app) {
-    super(app, "./pages/player-selector.html", "./styles/screens/player-selector.css");
+    super(app, template, styles);
   }
 
   onMount() {

@@ -1,9 +1,11 @@
+import styles from "../styles/screens/manage-word-bank.css?inline";
+import template from "../templates/manage-word-bank.html?raw";
 import { Screen } from "../Screen.js";
 import { GameState } from "../GameState.js";
 
 export class ManageWordBankScreen extends Screen {
   constructor(app) {
-    super(app, "./pages/manage-word-bank.html", "./styles/screens/manage-word-bank.css");
+    super(app, template, styles);
     this.editingIndex = -1;
     this.confirmationTimers = [];
   }

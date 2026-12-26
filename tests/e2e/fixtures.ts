@@ -17,8 +17,7 @@ export const test = base.extend<{ game: Page }>({
   },
 });
 
-export const button = (page: Page, name: string) =>
-  page.getByRole('button', { name, exact: true });
+export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
 export async function openPlayerSelector(page: Page): Promise<void> {
   await button(page, 'Start playing').click();
