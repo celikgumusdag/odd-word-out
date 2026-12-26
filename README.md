@@ -1,8 +1,12 @@
 <div align="center">
 
-<img src="logo.png" alt="Odd Word Out logo" width="160">
+<img src="public/logo.png" alt="Odd Word Out logo" width="160">
 
 # Odd Word Out
+
+[![CI and deploy](https://github.com/celikgumusdag/odd-word-out/actions/workflows/pages.yml/badge.svg)](https://github.com/celikgumusdag/odd-word-out/actions/workflows/pages.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
+![No framework](https://img.shields.io/badge/framework-none-success)
 
 **A pass-and-play word game for 3–20 people sharing one phone.**
 
@@ -79,30 +83,24 @@ The main game flow, shown on a phone-sized screen:
 
 ## Run locally
 
-The project is a static website. It does not require Node.js, package installation, or a build.
+You need Node.js 22.12 or newer.
 
-1. Clone the repository and enter its directory:
+```bash
+git clone https://github.com/celikgumusdag/odd-word-out.git
+cd odd-word-out
+npm ci
+npm run dev
+```
 
-   ```bash
-   git clone https://github.com/celikgumusdag/odd-word-out.git
-   cd odd-word-out
-   ```
-
-2. Start a local web server with Python 3:
-
-   ```bash
-   python -m http.server 8000
-   ```
-
-   On Windows, you can use the Python launcher:
-
-   ```powershell
-   py -m http.server 8000
-   ```
-
-3. Open <http://localhost:8000> in a browser.
-
-To stop the server, return to the terminal and press **Ctrl+C**.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with instant reload |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serves the production build (including the service worker) |
+| `npm run lint` / `npm run format` | Check or fix style with Biome |
+| `npm run typecheck` | TypeScript in strict mode |
+| `npm test` | Unit tests (Vitest) |
+| `npm run test:e2e` | Browser tests (Playwright; run `npx playwright install chromium` once) |
 
 ## Install on a device
 
@@ -124,60 +122,56 @@ The page loads its display font from Google Fonts when a network connection is a
 
 ## Deployment
 
-The project is configured for GitHub Pages at <https://celikgumusdag.github.io/odd-word-out/>.
+Every push to `main` runs [the workflow](.github/workflows/pages.yml): lint, type check, unit and browser tests, then a patch version bump, a production build and the GitHub Pages deployment. Nothing is published if a check fails. Pull requests run the checks only.
 
-To deploy a fork:
-
-1. Push the project to the `main` branch of your GitHub repository.
-2. In the repository settings, enable GitHub Pages and select **GitHub Actions** as the source.
-3. The workflow in `.github/workflows/pages.yml` builds the Pages artifact from the repository root and publishes it.
-
-The workflow also increments the patch version in `README.md` and `app.js` on pushes to `main`. Running the workflow manually deploys the current version without incrementing it.
+To deploy a fork, enable GitHub Pages in the repository settings and select **GitHub Actions** as the source.
 
 ## Architecture
 
-The app is a static, client-rendered site with no bundler or build step. `index.html` provides the shared document shell; the app loads the active screen's HTML fragment and stylesheet. `GameApp` coordinates navigation and shared browser events, while `GameState` owns the player count, word bank, and round. Screen classes handle their own rendering and interactions. Shared styling and state live in `styles/base.css` and `js/`.
+The game is plain TypeScript with no UI framework, built with Vite. Dependencies point inwards: screens use components and the domain, and the domain knows nothing about the DOM.
 
-Each screen's template, behavior, and styling are kept together by name in `pages/`, `js/screens/`, and `styles/screens/`. `sw.js` pre-caches these files so all screens are available after the first successful visit, including when the device is offline.
+```mermaid
+flowchart TD
+  main --> App
+  App --> Router
+  Router --> Screens
+  Screens --> Components
+  Screens --> Domain["Domain: GameState, WordBank, Round, CountdownTimer"]
+  App --> Services["Services: storage, random, sounds, install, network, service worker"]
+  Domain --> Services
+```
+
+- **Screens** extend one `Screen` base class that handles markup, styles and lifecycle. Timers registered through it are cleared when the screen is left.
+- **Components** are reusable behaviours: hold to cancel, tap twice to confirm, swipe actions.
+- **Domain** classes receive storage, randomness and time from outside, so they are tested without a browser.
+- **Offline play:** the build compiles `src/sw/sw.ts` and fills in the list of files to cache.
 
 ## Project structure
 
 ```text
-.
-├── .github/workflows/pages.yml   # Version update and GitHub Pages deployment
-├── icons/                        # App, browser, and social preview icons
-├── screenshots/                  # README screenshots of the game flow
-├── pages/                        # One HTML template per game screen
-├── styles/
-│   ├── base.css                  # Shared theme and components
-│   └── screens/                  # Screen-specific stylesheets
-├── js/
-│   ├── screens/                  # Object-oriented screen controllers
-│   ├── GameApp.js                # App navigation and browser events
-│   ├── GameState.js              # Word bank and round state
-│   ├── Screen.js                 # Shared screen lifecycle
-│   └── AudioManager.js           # Timer sounds
-├── index.html                    # Shared document shell and metadata
-├── app.js                        # JavaScript module entry point and version
-├── sw.js                         # Offline asset caching
-├── manifest.webmanifest          # Installable web app configuration
-├── logo.png                      # Welcome screen logo
-├── favicon.ico                   # Browser favicon
-├── LICENSE                       # MIT license
-└── README.md                     # Project documentation
+src/
+├── app/          # Composition root, router, screen registry
+├── screens/      # One class per game screen
+├── components/   # Reusable interface behaviours
+├── domain/       # Game rules and state
+├── services/     # Browser APIs behind small interfaces
+├── config/       # Rules and the built-in word bank
+├── templates/    # HTML of each screen
+├── styles/       # Shared theme and one stylesheet per screen
+├── sw/           # Service worker
+└── main.ts       # Entry point
+public/           # Icons, logo and web app manifest
+tests/unit/       # Vitest
+tests/e2e/        # Playwright
 ```
 
 ## Contributing
 
-Bug reports and pull requests are welcome. For a change:
-
-1. Fork the repository and create a branch.
-2. Make the change and test it in a browser, including a phone-sized viewport for interface updates.
-3. Open a pull request describing the change and how it was tested.
+Bug reports and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Versioning
 
-Versions use [Semantic Versioning](https://semver.org/). The current version is listed near the top of this file. The deployment workflow automatically increments the patch version on pushes to `main`; update the major or minor version manually when preparing a corresponding release.
+Versions use [Semantic Versioning](https://semver.org/). The current version is listed near the top of this file. The deployment workflow automatically increments the patch version (here and in `package.json`) on pushes to `main`; update the major or minor version manually when preparing a corresponding release.
 
 ## License
 
