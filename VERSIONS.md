@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.4.4** | Vote one by one, vote again after a tie, reveal the imposter card by card and keep score, with optional player names | [compare](https://github.com/celikgumusdag/odd-word-out/compare/1cc097b...e58ff01) |
 | **1.4.3** | Pick up new versions the same way as Shoppie, and tidy the app icons | [compare](https://github.com/celikgumusdag/odd-word-out/compare/d8eaabd...c882312) |
 | **1.4.2** | Add a classic favicon.ico | [compare](https://github.com/celikgumusdag/odd-word-out/compare/aaccdfb...e74520b) |
 | **1.4.1** | The app icon shows in Safari and in shared links | [compare](https://github.com/celikgumusdag/odd-word-out/compare/cfa15eb...54197f7) |
