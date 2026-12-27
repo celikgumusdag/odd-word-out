@@ -143,3 +143,25 @@ test('runs, pauses and finishes the discussion timer', async ({ game }) => {
   await expect(display).toHaveText('Time’s up!');
   await expect(button(game, 'Restart timer')).toBeVisible();
 });
+
+test('a second tap on a button that just got disabled can not zoom the page', async ({ game }) => {
+  await openPlayerSelector(game);
+  const cancelled = await game.evaluate(() => {
+    const tap = (selector: string) => {
+      const event = new TouchEvent('touchend', { bubbles: true, cancelable: true });
+      document.querySelector(selector)?.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    const fewer = document.querySelector<HTMLButtonElement>('#decrease-players');
+    const first = tap('#decrease-players');
+    fewer?.click();
+    return { first, disabled: tap('#decrease-players'), enabled: tap('#increase-players') };
+  });
+  expect(cancelled).toEqual({ first: false, disabled: true, enabled: false });
+});
+
+test('shows the vector logo', async ({ game }) => {
+  const logo = game.getByAltText('Odd Word Out logo');
+  await expect(logo).toHaveAttribute('src', './logo.svg');
+  await expect(logo).toHaveJSProperty('complete', true);
+});
