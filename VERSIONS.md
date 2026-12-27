@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.4.10** | Show 50 random pairs out of 250, add Reset to random, and color the word fields green and red | [compare](https://github.com/celikgumusdag/odd-word-out/compare/b511800...cd31c86) |
 | **1.4.9** | Complete the word bank to 250 English pairs | [compare](https://github.com/celikgumusdag/odd-word-out/compare/45454de...4240e4f) |
 | **1.4.8** | Shorter text on the vote screen | [compare](https://github.com/celikgumusdag/odd-word-out/compare/464d8b9...fc11383) |
 | **1.4.7** | Sharp vector logo on the welcome screen, and no more zooming in on a double tap | [compare](https://github.com/celikgumusdag/odd-word-out/compare/1684d30...13c470a) |
