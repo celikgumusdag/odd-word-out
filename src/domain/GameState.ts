@@ -56,7 +56,7 @@ export class GameState {
     const { ballot, imposter } = this.round;
     ballot.vote(suspect);
     if (!ballot.complete || ballot.tied) return;
-    this.activeVerdict = decide(ballot, imposter, this.randomIndex);
+    this.activeVerdict = decide(ballot, imposter);
     this.players.addPoints(this.activeVerdict.points);
   }
 

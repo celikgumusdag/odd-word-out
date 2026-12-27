@@ -44,7 +44,7 @@ The main game flow, shown on a phone-sized screen:
   <tr>
     <td align="center"><img src="screenshots/discuss.jpg" width="160" alt="Discussion screen with timer controls"><br><sub>Discuss</sub></td>
     <td align="center"><img src="screenshots/vote.jpg" width="160" alt="Player 1 choosing which player to vote for"><br><sub>Vote one by one</sub></td>
-    <td align="center"><img src="screenshots/reveal.jpg" width="160" alt="Two cards still closed during the reveal"><br><sub>Card by card reveal</sub></td>
+    <td align="center"><img src="screenshots/reveal.jpg" width="160" alt="All cards turned over, showing the imposter"><br><sub>The reveal</sub></td>
     <td align="center"><img src="screenshots/round-result.jpg" width="160" alt="Round result showing both words and the scores"><br><sub>Words and scores</sub></td>
   </tr>
 </table>
@@ -61,7 +61,7 @@ The imposter is not told their role. They must listen to the clues and blend in,
 2. Pass the phone to each player in turn. The player taps **Reveal my word**, reads it privately, and taps **Next**. Keep the screen hidden from everyone else during each handoff.
 3. Once everyone has seen a word, take turns giving one clue about it without saying the word itself.
 4. Discuss the clues, then tap **Start voting**. Pass the phone around once more: each player votes for one of the others.
-5. Turn the cards over. The player with the most votes is among the last two. After a tie, everyone votes again.
+5. The player with the most votes is named, and then all the cards turn over at once. After a tie, everyone votes again.
 6. Compare both words and see the scores.
 
 ### Points
@@ -81,7 +81,7 @@ The game can be played without a timer, or the group can use the discussion time
 - Supports 3–20 players on one device.
 - Private handoff screens help keep each player's word secret.
 - Optional player names; without one you are simply Player 1, Player 2 and so on.
-- Private votes, a card by card reveal and a running score.
+- Private votes, a card reveal and a running score.
 - Built-in discussion timer with 1-, 3-, and 5-minute options, pause/resume, ticking, and a time-up alarm.
 - Customizable word pairs: add, edit, delete, or restore the built-in list.
 - A press-and-hold cancel control helps prevent accidentally ending a round.

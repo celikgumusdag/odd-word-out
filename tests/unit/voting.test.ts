@@ -30,19 +30,19 @@ describe('Ballot', () => {
 
 describe('decide', () => {
   it('gives one point to each correct voter', () => {
-    const verdict = decide(ballotOf(3, 3, 1, 0), 3, first);
+    const verdict = decide(ballotOf(3, 3, 1, 0), 3);
     expect(verdict.points).toEqual([1, 1, 0, 0]);
     expect(verdict.unanimous).toBe(false);
   });
 
   it('gives five points each when everyone but the imposter is correct', () => {
-    const verdict = decide(ballotOf(3, 3, 3, 0), 3, first);
+    const verdict = decide(ballotOf(3, 3, 3, 0), 3);
     expect(verdict.points).toEqual([5, 5, 5, 0]);
     expect(verdict).toMatchObject({ accused: 3, caught: true, unanimous: true });
   });
 
   it('gives the imposter three points for getting away, next to any correct votes', () => {
-    const verdict = decide(ballotOf(1, 3, 1, 1), 3, first);
+    const verdict = decide(ballotOf(1, 3, 1, 1), 3);
     expect(verdict.points).toEqual([0, 1, 0, 3]);
     expect(verdict).toMatchObject({ accused: 1, caught: false });
   });
@@ -50,20 +50,7 @@ describe('decide', () => {
   it('refuses to settle a tie', () => {
     const ballot = ballotOf(3, 3, 0, 0);
     expect(ballot.tied).toBe(true);
-    expect(() => decide(ballot, 3, first)).toThrow('another vote');
-  });
-
-  it('opens every card once and keeps the imposter for the last two', () => {
-    for (let count = 3; count <= 20; count++) {
-      for (const imposter of [0, 1, count - 1]) {
-        const votes = Array.from({ length: count }, (_, seat) => (seat === 1 ? 0 : 1));
-        const { accused, revealSteps } = decide(ballotOf(...votes), imposter, first);
-        expect(revealSteps.flat().sort((a, b) => a - b)).toEqual(votes.map((_, seat) => seat));
-        expect(revealSteps.length).toBeLessThanOrEqual(3);
-        expect(revealSteps.at(-1)).toHaveLength(2);
-        expect(revealSteps.at(-1)).toEqual(expect.arrayContaining([accused, imposter]));
-      }
-    }
+    expect(() => decide(ballot, 3)).toThrow('another vote');
   });
 });
 

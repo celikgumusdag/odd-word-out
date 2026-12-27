@@ -16,6 +16,9 @@ export const RECENT_PAIRS = { limit: 150, share: 0.75 } as const;
 /** Freshly shown buttons stay locked this long, so a double tap can't skip a secret. */
 export const TAP_LOCK_MS = 600;
 
+/** How long the accused is shown before all the cards turn over. */
+export const REVEAL_DELAY_MS = 2500;
+
 export const HOLD_TO_CANCEL_MS = 5000;
 export const CONFIRM_WINDOW_MS = 2500;
 export const SWIPE = { startPx: 10, triggerPx: 90 } as const;

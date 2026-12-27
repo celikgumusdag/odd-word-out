@@ -27,10 +27,10 @@ test('plays a full round and reveals the one player with a different word', asyn
   }
 
   await expect(game.getByText(`You chose Player ${imposter + 1}`)).toBeVisible();
-  await tapWhenUnlocked(game, 'Open the first card');
-  await expect(game.getByText('Down to two')).toBeVisible();
-  await expect(game.locator('.reveal-card.imposter')).toHaveCount(0);
-  await tapWhenUnlocked(game, 'Open the last two cards');
+  await expect(game.locator('.reveal-card.open')).toHaveCount(0);
+  await expect(button(game, 'Show the words')).toBeHidden();
+  await game.clock.runFor(2600);
+  await expect(game.locator('.reveal-card.open')).toHaveCount(3);
   await expect(game.getByText('Imposter caught!')).toBeVisible();
   await expect(game.locator('.reveal-card.imposter')).toContainText(`Player ${imposter + 1}`);
   await tapWhenUnlocked(game, 'Show the words');
