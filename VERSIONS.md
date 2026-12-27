@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.4.3** | Pick up new versions the same way as Shoppie, and tidy the app icons | [compare](https://github.com/celikgumusdag/odd-word-out/compare/d8eaabd...c882312) |
 | **1.4.2** | Add a classic favicon.ico | [compare](https://github.com/celikgumusdag/odd-word-out/compare/aaccdfb...e74520b) |
 | **1.4.1** | The app icon shows in Safari and in shared links | [compare](https://github.com/celikgumusdag/odd-word-out/compare/cfa15eb...54197f7) |
 | **1.4.0** | Readme changes completed | [compare](https://github.com/celikgumusdag/odd-word-out/compare/078f3fd...f496b4f) |
