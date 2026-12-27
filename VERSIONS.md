@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.4.13** | Shared links show a picture and an invitation | [compare](https://github.com/celikgumusdag/odd-word-out/compare/dabad3d...2ed2ce7) |
 | **1.4.12** | Current phone and tablet screenshots, one layout for the technical sections | [compare](https://github.com/celikgumusdag/odd-word-out/compare/68399b9...c2115f6) |
 | **1.4.11** | Draw the README badges in the project itself, without shields.io | [compare](https://github.com/celikgumusdag/odd-word-out/compare/5513b4f...4a6b963) |
 | **1.4.10** | Show 50 random pairs out of 250, add Reset to random, and color the word fields green and red | [compare](https://github.com/celikgumusdag/odd-word-out/compare/b511800...cd31c86) |
