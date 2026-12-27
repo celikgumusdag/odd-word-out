@@ -32,24 +32,25 @@
 
 ## Screenshots
 
-The main game flow, shown on a phone-sized screen:
+### Phone
 
-<table>
-  <tr>
-    <td align="center"><img src="screenshots/welcome.jpg" width="160" alt="Odd Word Out welcome screen"><br><sub>Welcome</sub></td>
-    <td align="center"><img src="screenshots/player-selector.jpg" width="160" alt="Player count selection screen"><br><sub>Choose players</sub></td>
-    <td align="center"><img src="screenshots/word-selector.jpg" width="160" alt="Private handoff screen for Player 1"><br><sub>Private handoff</sub></td>
-    <td align="center"><img src="screenshots/word-reveal-player-1.jpg" width="160" alt="Player 1 privately viewing their word"><br><sub>Secret word</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/discuss.jpg" width="160" alt="Discussion screen with timer controls"><br><sub>Discuss</sub></td>
-    <td align="center"><img src="screenshots/vote.jpg" width="160" alt="Player 1 choosing which player to vote for"><br><sub>Vote one by one</sub></td>
-    <td align="center"><img src="screenshots/reveal.jpg" width="160" alt="All cards turned over, showing the imposter"><br><sub>The reveal</sub></td>
-    <td align="center"><img src="screenshots/round-result.jpg" width="160" alt="Round result showing both words and the scores"><br><sub>Words and scores</sub></td>
-  </tr>
-</table>
+| Welcome | Choose players | Private handoff | Secret word |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/welcome.jpg" alt="Odd Word Out welcome screen" width="160"> | <img src="screenshots/player-selector.jpg" alt="Player count selection screen" width="160"> | <img src="screenshots/word-selector.jpg" alt="Private handoff screen for Player 1" width="160"> | <img src="screenshots/word-reveal-player-1.jpg" alt="Player 1 privately viewing their word" width="160"> |
+
+| Discuss | Vote one by one | The reveal | Words and scores |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/discuss.jpg" alt="Discussion screen with timer controls" width="160"> | <img src="screenshots/vote.jpg" alt="Player 1 choosing which player to vote for" width="160"> | <img src="screenshots/reveal.jpg" alt="All cards turned over, showing the imposter" width="160"> | <img src="screenshots/round-result.jpg" alt="Round result showing both words and the scores" width="160"> |
+
+### Tablet
+
+| Choose players | Vote one by one | The reveal | Words and scores |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/tablet-player-selector.jpg" alt="Player count selection on a tablet" width="200"> | <img src="screenshots/tablet-vote.jpg" alt="Voting on a tablet" width="200"> | <img src="screenshots/tablet-reveal.jpg" alt="The reveal on a tablet" width="200"> | <img src="screenshots/tablet-round-result.jpg" alt="Round result on a tablet" width="200"> |
 
 ## The game
+
+Made for phones and tablets. It works in a desktop browser too.
 
 Odd Word Out is a social deduction game designed for a group gathered around a single phone. There are no accounts, sign-ups, or companion devices. At the start of each round, the game assigns most players the same word and one player a related but different word. The different-word player is the imposter.
 
@@ -121,10 +122,10 @@ npm run dev
 ```
 
 | Command | What it does |
-| --- | --- |
+| :--- | :--- |
 | `npm run dev` | Development server with instant reload |
 | `npm run build` | Production build in `dist/` |
-| `npm run preview` | Serves the production build (including the service worker) |
+| `npm run preview` | Serves the production build, including the service worker |
 | `npm run lint` / `npm run format` | Check or fix style with Biome |
 | `npm run typecheck` | TypeScript in strict mode |
 | `npm test` | Unit tests (Vitest) |
