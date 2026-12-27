@@ -32,6 +32,7 @@ export class App implements AppContext {
   }
 
   navigate(screen: ScreenName): void {
+    document.body.dataset.screen = screen;
     this.router.navigate(screen);
   }
 }
