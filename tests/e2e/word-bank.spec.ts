@@ -3,7 +3,7 @@ import { button, expect, openPlayerSelector, test } from './fixtures';
 test.beforeEach(async ({ game }) => {
   await openPlayerSelector(game);
   await button(game, 'Manage word bank').click();
-  await expect(game.getByText('Word bank (248)')).toBeVisible();
+  await expect(game.getByText('Word bank (250)')).toBeVisible();
 });
 
 test('adds, deletes and restores a word pair, and remembers the bank', async ({ game }) => {
@@ -14,19 +14,19 @@ test('adds, deletes and restores a word pair, and remembers the bank', async ({ 
 
   await game.getByLabel('Second word').fill('Mango');
   await button(game, 'Add word').click();
-  await expect(game.getByText('Word bank (249)')).toBeVisible();
+  await expect(game.getByText('Word bank (251)')).toBeVisible();
 
   const first = game.getByRole('listitem').first();
   await first.getByRole('button', { name: 'Delete' }).click();
   await first.getByRole('button', { name: 'Tap to confirm' }).click();
   await expect(game.getByText('“Kiwi” deleted.')).toBeVisible();
   await button(game, 'Undo').click();
-  await expect(game.getByText('Word bank (249)')).toBeVisible();
+  await expect(game.getByText('Word bank (251)')).toBeVisible();
 
   await game.reload();
   await openPlayerSelector(game);
   await button(game, 'Manage word bank').click();
-  await expect(game.getByText('Word bank (249)')).toBeVisible();
+  await expect(game.getByText('Word bank (251)')).toBeVisible();
 });
 
 test('needs a second tap to empty the bank and then blocks new rounds', async ({ game }) => {

@@ -1,4 +1,4 @@
-import { defaultWords, secondEditionWords, WORDS_EDITION } from '../config/defaultWords';
+import { defaultWords, WORDS_EDITION, wordsAddedAfter } from '../config/defaultWords';
 import type { Storage } from '../services/Storage';
 import { cleanPair, isValidPair, pairKey, swapWords, type WordPair } from './WordPair';
 
@@ -14,7 +14,10 @@ export class WordBank {
     this.storage = storage;
     const saved = storage.read(STORAGE_KEY);
     this.items = Array.isArray(saved) ? saved.filter(isValidPair).map(cleanPair) : defaultWords();
-    if (Array.isArray(saved) && storage.read(EDITION_KEY) !== WORDS_EDITION) this.addNewWords();
+    if (!Array.isArray(saved)) return;
+    // The first edition didn't store its number.
+    const edition = storage.read(EDITION_KEY);
+    this.addWordsAfter(typeof edition === 'number' ? edition : 1);
   }
 
   get pairs(): readonly WordPair[] {
@@ -33,11 +36,12 @@ export class WordBank {
     return saved;
   }
 
-  /** Runs once for a bank saved before the new pairs existed. An emptied bank stays empty. */
-  private addNewWords(): void {
+  /** Runs once for a bank saved before the newest pairs existed. An emptied bank stays empty. */
+  private addWordsAfter(edition: number): void {
+    if (edition >= WORDS_EDITION) return;
     const known = new Set(this.items.flatMap((pair) => [pairKey(pair), pairKey(swapWords(pair))]));
     const added = this.items.length
-      ? secondEditionWords().filter((pair) => !known.has(pairKey(pair)))
+      ? wordsAddedAfter(edition).filter((pair) => !known.has(pairKey(pair)))
       : [];
     this.replace([...this.items, ...added]);
   }

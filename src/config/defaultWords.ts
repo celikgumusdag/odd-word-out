@@ -272,19 +272,26 @@ const SECOND_EDITION_PAIRS: ReadonlyArray<readonly [string, string]> = [
   ['Fire', 'Lava'],
 ];
 
-/** Goes up when pairs are added, so saved word banks can catch up once. */
-export const WORDS_EDITION = 2;
+/** Completes the bank to 250 pairs. */
+const THIRD_EDITION_PAIRS: ReadonlyArray<readonly [string, string]> = [
+  ['Cinnamon', 'Vanilla'],
+  ['Compass', 'Map'],
+];
+
+/** Every batch of pairs, oldest first. New pairs go in a new batch at the end. */
+const EDITIONS = [ORIGINAL_PAIRS, SECOND_EDITION_PAIRS, THIRD_EDITION_PAIRS];
+
+/** Goes up with every batch, so saved word banks can catch up once. */
+export const WORDS_EDITION = EDITIONS.length;
 
 /** A fresh copy of the built-in word bank. */
 export function defaultWords(): WordPair[] {
-  return [...ORIGINAL_PAIRS, ...SECOND_EDITION_PAIRS].map(toPair);
+  return wordsAddedAfter(0);
 }
 
-/** The built-in pairs that a word bank saved in the first edition doesn't know yet. */
-export function secondEditionWords(): WordPair[] {
-  return SECOND_EDITION_PAIRS.map(toPair);
-}
-
-function toPair([correct, incorrect]: readonly [string, string]): WordPair {
-  return { correct, incorrect };
+/** The built-in pairs that a word bank saved in the given edition doesn't know yet. */
+export function wordsAddedAfter(edition: number): WordPair[] {
+  return EDITIONS.slice(edition)
+    .flat()
+    .map(([correct, incorrect]) => ({ correct, incorrect }));
 }

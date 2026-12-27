@@ -97,7 +97,7 @@ If the button is not available, use the browser's own **Install app** or **Add t
 
 ### Word bank and saved data
 
-The built-in word bank contains almost 250 related word pairs. Each round decides at random which word of the pair goes to the imposter. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or restore the defaults. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
+The built-in word bank contains 250 related English word pairs. Each round decides at random which word of the pair goes to the imposter. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or restore the defaults. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
 
 The word bank, recently used pairs, player names and scores are saved in the browser's `localStorage` on that device. They are not uploaded to a game server. Clearing the browser's site data will remove them. If browser storage is unavailable, changes may only last for the current session.
 

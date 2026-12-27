@@ -9,7 +9,7 @@ const first = () => 0;
 describe('GameState', () => {
   it('starts with the built-in bank and four players', () => {
     const state = new GameState(new MemoryStorage(), first);
-    expect(state.bank.size).toBe(248);
+    expect(state.bank.size).toBe(250);
     expect(state.players.count).toBe(4);
   });
 
