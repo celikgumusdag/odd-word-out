@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.4.6** | Turn all the cards over at once in the reveal | [compare](https://github.com/celikgumusdag/odd-word-out/compare/8b10eb1...85614fc) |
 | **1.4.5** | Add 218 word pairs, deal either word to the imposter and give 3 points for getting away | [compare](https://github.com/celikgumusdag/odd-word-out/compare/91c3796...9738e7f) |
 | **1.4.4** | Vote one by one, vote again after a tie, reveal the imposter card by card and keep score, with optional player names | [compare](https://github.com/celikgumusdag/odd-word-out/compare/1cc097b...e58ff01) |
 | **1.4.3** | Pick up new versions the same way as Shoppie, and tidy the app icons | [compare](https://github.com/celikgumusdag/odd-word-out/compare/d8eaabd...c882312) |
