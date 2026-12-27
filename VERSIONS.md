@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.4.11** | Draw the README badges in the project itself, without shields.io | [compare](https://github.com/celikgumusdag/odd-word-out/compare/5513b4f...4a6b963) |
 | **1.4.10** | Show 50 random pairs out of 250, add Reset to random, and color the word fields green and red | [compare](https://github.com/celikgumusdag/odd-word-out/compare/b511800...cd31c86) |
 | **1.4.9** | Complete the word bank to 250 English pairs | [compare](https://github.com/celikgumusdag/odd-word-out/compare/45454de...4240e4f) |
 | **1.4.8** | Shorter text on the vote screen | [compare](https://github.com/celikgumusdag/odd-word-out/compare/464d8b9...fc11383) |
