@@ -16,7 +16,9 @@ function serviceWorker(): Plugin {
     async generateBundle(_options, bundle) {
       const publicFiles = readdirSync('public', { recursive: true, withFileTypes: true })
         .filter((entry) => entry.isFile())
-        .map((entry) => `${entry.parentPath}/${entry.name}`.replace(/^public\//, ''));
+        .map((entry) => `${entry.parentPath}/${entry.name}`.replace(/^public\//, ''))
+        // Only for link previews, the game itself never shows it.
+        .filter((file) => file !== 'og.jpg');
       const assets = [...new Set(['', 'index.html', ...Object.keys(bundle), ...publicFiles])]
         .sort()
         .map((file) => `./${file}`);
