@@ -10,15 +10,49 @@ export class ResultScreen extends Screen {
   }
 
   protected onMount(): void {
-    const { imposter, pair } = this.app.state.round;
-    this.element('#imposter-player').textContent = `Player ${imposter + 1}`;
-    this.element('#imposter-word').textContent = pair.incorrect;
-    this.element('#correct-word').textContent = pair.correct;
+    const { players, round, verdict } = this.app.state;
+    const imposter = players.label(round.imposter);
+    this.element('#result-title').textContent = verdict.caught
+      ? `${imposter} was caught`
+      : `${imposter} got away`;
+    this.element('#everyone-correct').hidden = !verdict.unanimous;
+    this.element('#correct-word').textContent = round.pair.correct;
+    this.element('#imposter-word-label').textContent = `${imposter}’s word`;
+    this.element('#imposter-word').textContent = round.pair.incorrect;
+    this.renderScores();
+
     unlockAfterDelay(this.button('#play-again'), this.timeouts);
     this.onClick('#play-again', () => {
       this.app.state.startRound();
       this.app.navigate('wordSelector');
     });
-    this.onClick('#change-player-count', () => this.app.navigate('playerSelector'));
+    this.onClick('#change-players', () => this.app.navigate('playerSelector'));
   }
+
+  /** Highest total first; equal totals stay in seat order. */
+  private renderScores(): void {
+    const { players, round, verdict } = this.app.state;
+    const rows = round.ballot.votes
+      .map((suspect, seat) => ({ seat, suspect, total: players.score(seat) }))
+      .sort((a, b) => b.total - a.total)
+      .map(({ seat, suspect, total }) => {
+        const row = document.createElement('li');
+        const points = verdict.points[seat] ?? 0;
+        row.append(
+          cell('strong', 'name', players.label(seat)),
+          cell('span', 'voted', `Voted ${players.label(suspect)}`),
+          cell('span', 'gain', points ? `+${points}` : ''),
+          cell('strong', 'total', String(total)),
+        );
+        return row;
+      });
+    this.element('#scores').replaceChildren(...rows);
+  }
+}
+
+function cell(tag: 'strong' | 'span', className: string, text: string): HTMLElement {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
 }

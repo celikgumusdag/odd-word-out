@@ -9,15 +9,15 @@ describe('GameState', () => {
   it('starts with the built-in bank and four players', () => {
     const state = new GameState(new MemoryStorage(), first);
     expect(state.bank.size).toBe(30);
-    expect(state.playerCount).toBe(4);
+    expect(state.players.count).toBe(4);
   });
 
   it('keeps the player count between 3 and 20', () => {
     const state = new GameState(new MemoryStorage(), first);
-    state.playerCount = 1;
-    expect(state.playerCount).toBe(3);
-    state.playerCount = 99;
-    expect(state.playerCount).toBe(20);
+    state.players.count = 1;
+    expect(state.players.count).toBe(3);
+    state.players.count = 99;
+    expect(state.players.count).toBe(20);
   });
 
   it('gives only the imposter the other word', () => {

@@ -1,0 +1,39 @@
+.vote-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vote-screen h1 {
+  font-size: 2.2rem;
+  overflow-wrap: anywhere;
+}
+
+#suspects {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: minmax(64px, 1fr);
+  gap: 12px;
+}
+
+#suspects.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#suspects button {
+  border-radius: 22px;
+  background: var(--card);
+  font-size: 1.6rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+#suspects.two-columns button {
+  font-size: 1.15rem;
+}
+
+#suspects button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}

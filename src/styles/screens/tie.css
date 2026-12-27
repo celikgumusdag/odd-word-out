@@ -1,0 +1,22 @@
+.tie-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#tied-players {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+  max-width: 100%;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+#tied-players.many {
+  font-size: 1.3rem;
+}

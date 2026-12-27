@@ -15,10 +15,11 @@ export class WordSelectorScreen extends Screen {
   }
 
   protected onMount(): void {
-    const { playerCount, round } = this.app.state;
+    const { players, round } = this.app.state;
     const playerNumber = round.playerIndex + 1;
-    this.element('#current-player').textContent = `Player ${playerNumber} of ${playerCount}`;
-    this.element('#handoff-title').textContent = `Pass the phone to Player ${playerNumber}`;
+    this.element('#current-player').textContent = `Player ${playerNumber} of ${round.playerCount}`;
+    this.element('#handoff-title').textContent =
+      `Pass the phone to ${players.label(round.playerIndex)}`;
     unlockAfterDelay(this.button('#reveal-word'), this.timeouts);
     this.onClick('#reveal-word', () => this.app.navigate('wordReveal'));
     holdButton(this.button('#cancel-round'), this.timeouts, {

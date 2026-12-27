@@ -12,8 +12,8 @@ export class WordRevealScreen extends Screen {
   }
 
   protected onMount(): void {
-    const { round } = this.app.state;
-    this.element('#word-owner').textContent = `Player ${round.playerIndex + 1}, your word is`;
+    const { players, round } = this.app.state;
+    this.element('#word-owner').textContent = `${players.label(round.playerIndex)}, your word is`;
     this.element('#secret-word').textContent = round.currentWord;
     unlockAfterDelay(this.button('#next-player'), this.timeouts);
     this.onClick('#next-player', () => {

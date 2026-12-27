@@ -27,7 +27,7 @@ export class DiscussVoteScreen extends Screen {
       });
     }
     this.onClick('#timer-toggle', () => this.toggle());
-    this.onClick('#reveal-imposter', () => this.app.navigate('result'));
+    this.onClick('#start-voting', () => this.app.navigate('vote'));
     this.render();
   }
 

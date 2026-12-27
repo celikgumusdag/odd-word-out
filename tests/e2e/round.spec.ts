@@ -15,14 +15,72 @@ test('plays a full round and reveals the one player with a different word', asyn
     await tapWhenUnlocked(game, 'Next');
   }
 
-  await button(game, 'Reveal imposter').click();
-  const imposter = Number((await game.locator('#imposter-player').innerText()).split(' ')[1]) - 1;
+  await button(game, 'Start voting').click();
+  const imposter = words.findIndex((word) => words.filter((other) => other === word).length === 1);
+  const suspects = [0, 1, 2].map((voter) => (voter === imposter ? (imposter + 1) % 3 : imposter));
+  for (const [voter, suspect] of suspects.entries()) {
+    await expect(game.getByText(`Player ${voter + 1}, vote now`)).toBeVisible();
+    await expect(button(game, `Player ${voter + 1}`)).toHaveCount(0);
+    await expect(button(game, 'Choose a player')).toBeDisabled();
+    await button(game, `Player ${suspect + 1}`).click();
+    await button(game, 'Confirm vote').click();
+  }
+
+  await expect(game.getByText(`You chose Player ${imposter + 1}`)).toBeVisible();
+  await tapWhenUnlocked(game, 'Open the first card');
+  await expect(game.getByText('Down to two')).toBeVisible();
+  await expect(game.locator('.reveal-card.imposter')).toHaveCount(0);
+  await tapWhenUnlocked(game, 'Open the last two cards');
+  await expect(game.getByText('Imposter caught!')).toBeVisible();
+  await expect(game.locator('.reveal-card.imposter')).toContainText(`Player ${imposter + 1}`);
+  await tapWhenUnlocked(game, 'Show the words');
+
   const theirs = await game.locator('#imposter-word').innerText();
   const everyone = await game.locator('#correct-word').innerText();
   expect(words).toEqual(words.map((_, index) => (index === imposter ? theirs : everyone)));
+  await expect(game.getByText('Everyone found the imposter')).toBeVisible();
+  await expect(game.locator('#scores .total')).toHaveText(['5', '5', '0']);
 
   await tapWhenUnlocked(game, 'Play again');
   await expect(game.getByText('Player 1 of 3')).toBeVisible();
+});
+
+test('votes again after a tie', async ({ game }) => {
+  await openPlayerSelector(game);
+  await button(game, 'Start round').click();
+  for (let player = 0; player < 4; player++) {
+    await tapWhenUnlocked(game, 'Reveal my word');
+    await tapWhenUnlocked(game, 'Next');
+  }
+  const vote = async (suspects: number[]) => {
+    for (const suspect of suspects) {
+      await button(game, `Player ${suspect}`).click();
+      await button(game, 'Confirm vote').click();
+    }
+  };
+  await button(game, 'Start voting').click();
+  await vote([2, 1, 1, 2]);
+  await expect(game.getByText('It’s a tie!')).toBeVisible();
+  await expect(game.getByText('2 votes each')).toBeVisible();
+
+  await tapWhenUnlocked(game, 'Vote again');
+  await expect(game.getByText('Player 1, vote now')).toBeVisible();
+  await vote([2, 1, 1, 1]);
+  await expect(game.getByText('You chose Player 1')).toBeVisible();
+});
+
+test('names are optional, used everywhere and remembered', async ({ game }) => {
+  await openPlayerSelector(game);
+  await game.getByText('Player names (optional)').click();
+  await game.getByLabel('Name of player 1').fill('Ada');
+  await game.reload();
+  await openPlayerSelector(game);
+  await button(game, 'Start round').click();
+  await expect(game.getByText('Pass the phone to Ada')).toBeVisible();
+  await tapWhenUnlocked(game, 'Reveal my word');
+  await expect(game.getByText('Ada, your word is')).toBeVisible();
+  await tapWhenUnlocked(game, 'Next');
+  await expect(game.getByText('Pass the phone to Player 2')).toBeVisible();
 });
 
 test('keeps the player count between 3 and 20', async ({ game }) => {

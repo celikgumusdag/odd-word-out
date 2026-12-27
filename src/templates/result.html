@@ -1,12 +1,13 @@
 <section class="result-screen">
-  <p>The imposter was</p>
+  <h1 id="result-title"></h1>
+  <p id="everyone-correct" hidden>Everyone found the imposter: 5 points each!</p>
   <div class="card face">
-    <div id="imposter-player" class="word"></div>
-    <p>Their word</p>
-    <h2 id="imposter-word"></h2>
     <p>Everyone else’s word</p>
-    <h2 id="correct-word"></h2>
+    <div id="correct-word" class="word"></div>
+    <p id="imposter-word-label"></p>
+    <div id="imposter-word" class="word"></div>
   </div>
+  <ol id="scores" aria-label="Scores"></ol>
   <button id="play-again" class="main" type="button">Play again</button>
-  <button id="change-player-count" type="button">Change player count</button>
+  <button id="change-players" type="button">Change players</button>
 </section>

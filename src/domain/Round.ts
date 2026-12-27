@@ -1,3 +1,4 @@
+import { Ballot } from './Ballot';
 import type { WordPair } from './WordPair';
 
 /** One game: who the imposter is and whose turn it is to look at their word. */
@@ -6,12 +7,30 @@ export class Round {
   readonly playerCount: number;
   /** Zero-based seat of the imposter. */
   readonly imposter: number;
+  private currentBallot: Ballot;
+  private ballotCount = 1;
   private turn = 0;
 
   constructor(pair: WordPair, playerCount: number, imposter: number) {
     this.pair = pair;
     this.playerCount = playerCount;
     this.imposter = imposter;
+    this.currentBallot = new Ballot(playerCount);
+  }
+
+  get ballot(): Ballot {
+    return this.currentBallot;
+  }
+
+  /** True once a tie has sent everyone back to vote again. */
+  get isRevote(): boolean {
+    return this.ballotCount > 1;
+  }
+
+  /** Throws the votes away, so everyone can vote again. */
+  voteAgain(): void {
+    this.currentBallot = new Ballot(this.playerCount);
+    this.ballotCount++;
   }
 
   get playerIndex(): number {

@@ -8,6 +8,9 @@ export type ScreenName =
   | 'wordSelector'
   | 'wordReveal'
   | 'discussVote'
+  | 'vote'
+  | 'tie'
+  | 'reveal'
   | 'result';
 
 /** What a screen may use from the rest of the app. */

@@ -42,10 +42,10 @@ The main game flow, shown on a phone-sized screen:
     <td align="center"><img src="screenshots/word-reveal-player-1.jpg" width="160" alt="Player 1 privately viewing their word"><br><sub>Secret word</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/word-reveal-player-3.jpg" width="160" alt="Player 3 privately viewing their word"><br><sub>Another player's word</sub></td>
-    <td align="center"><img src="screenshots/discuss-and-vote.jpg" width="160" alt="Discussion and vote screen with timer controls"><br><sub>Discuss and vote</sub></td>
-    <td align="center"><img src="screenshots/round-result.jpg" width="160" alt="Round result showing the imposter and both words"><br><sub>Round result</sub></td>
-    <td></td>
+    <td align="center"><img src="screenshots/discuss.jpg" width="160" alt="Discussion screen with timer controls"><br><sub>Discuss</sub></td>
+    <td align="center"><img src="screenshots/vote.jpg" width="160" alt="Player 1 choosing which player to vote for"><br><sub>Vote one by one</sub></td>
+    <td align="center"><img src="screenshots/reveal.jpg" width="160" alt="Two cards still closed during the reveal"><br><sub>Card by card reveal</sub></td>
+    <td align="center"><img src="screenshots/round-result.jpg" width="160" alt="Round result showing both words and the scores"><br><sub>Words and scores</sub></td>
   </tr>
 </table>
 
@@ -57,11 +57,21 @@ The imposter is not told their role. They must listen to the clues and blend in,
 
 ### How to play
 
-1. Select **Start playing**, choose a group size from 3 to 20, and select **Start round**.
+1. Select **Start playing**, choose a group size from 3 to 20, enter names if you like, and select **Start round**.
 2. Pass the phone to each player in turn. The player taps **Reveal my word**, reads it privately, and taps **Next**. Keep the screen hidden from everyone else during each handoff.
 3. Once everyone has seen a word, take turns giving one clue about it without saying the word itself.
-4. Discuss the clues and point to the person you suspect.
-5. Tap **Reveal imposter** to see who had the different word and compare both words.
+4. Discuss the clues, then tap **Start voting**. Pass the phone around once more: each player votes for one of the others.
+5. Turn the cards over. The player with the most votes is among the last two. After a tie, everyone votes again.
+6. Compare both words and see the scores.
+
+### Points
+
+| Result | Points |
+| --- | --- |
+| You voted for the imposter | 1 |
+| Everyone except the imposter voted for the imposter | 5 each, instead of 1 |
+
+After a tie only the last vote counts. Points depend on your own vote, not on who the table chose. Scores add up over the rounds until you tap **Reset scores** on the player screen.
 
 The game can be played without a timer, or the group can use the discussion timer to keep the round moving.
 
@@ -69,6 +79,8 @@ The game can be played without a timer, or the group can use the discussion time
 
 - Supports 3–20 players on one device.
 - Private handoff screens help keep each player's word secret.
+- Optional player names; without one you are simply Player 1, Player 2 and so on.
+- Private votes, a card by card reveal and a running score.
 - Built-in discussion timer with 1-, 3-, and 5-minute options, pause/resume, ticking, and a time-up alarm.
 - Customizable word pairs: add, edit, delete, or restore the built-in list.
 - A press-and-hold cancel control helps prevent accidentally ending a round.
@@ -86,11 +98,11 @@ If the button is not available, use the browser's own **Install app** or **Add t
 
 The built-in word bank contains related word pairs. The first word in a pair is given to most players; the second is given to the imposter. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or restore the defaults. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
 
-The word bank and recently used pairs are saved in the browser's `localStorage` on that device. They are not uploaded to a game server. Clearing the browser's site data will remove them. If browser storage is unavailable, changes may only last for the current session.
+The word bank, recently used pairs, player names and scores are saved in the browser's `localStorage` on that device. They are not uploaded to a game server. Clearing the browser's site data will remove them. If browser storage is unavailable, changes may only last for the current session.
 
 ### Offline support and privacy
 
-There is no account system or game backend. Player counts, words, and round assignments stay in the browser. The service worker caches essential app files after the first successful visit and uses the network first when online, allowing the game to continue offline after those files have been cached.
+There is no account system or game backend. Player names, words, votes and scores stay in the browser. The service worker caches essential app files after the first successful visit and uses the network first when online, allowing the game to continue offline after those files have been cached.
 
 The page loads its display font from Google Fonts when a network connection is available; a system font is used as a fallback. The game itself does not depend on that font being available.
 
@@ -127,7 +139,7 @@ flowchart TD
   App --> Router
   Router --> Screens
   Screens --> Components
-  Screens --> Domain["Domain: GameState, WordBank, Round, CountdownTimer"]
+  Screens --> Domain["Domain: GameState, Players, WordBank, Round, Ballot, Verdict, CountdownTimer"]
   App --> Services["Services: storage, random, sounds, install, network, service worker"]
   Domain --> Services
 ```

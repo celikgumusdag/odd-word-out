@@ -22,3 +22,27 @@
 button.alt {
   margin-top: auto;
 }
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  color: var(--mute);
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#player-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 6px;
+}
+
+/* The browser's own box around a <details> body breaks the inherited value. */
+#player-names input {
+  box-sizing: border-box;
+}
