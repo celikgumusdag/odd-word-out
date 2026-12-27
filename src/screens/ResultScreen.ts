@@ -1,5 +1,6 @@
 import type { AppContext } from '../app/context';
 import { unlockAfterDelay } from '../components/unlockAfterDelay';
+import { POINTS } from '../config/rules';
 import styles from '../styles/screens/result.css?inline';
 import template from '../templates/result.html?raw';
 import { Screen } from './Screen';
@@ -15,7 +16,11 @@ export class ResultScreen extends Screen {
     this.element('#result-title').textContent = verdict.caught
       ? `${imposter} was caught`
       : `${imposter} got away`;
-    this.element('#everyone-correct').hidden = !verdict.unanimous;
+    const note = this.element('#round-note');
+    note.hidden = verdict.caught && !verdict.unanimous;
+    note.textContent = verdict.caught
+      ? `Everyone found the imposter: ${POINTS.everyoneCorrect} points each!`
+      : `${POINTS.escaped} points for fooling the table!`;
     this.element('#correct-word').textContent = round.pair.correct;
     this.element('#imposter-word-label').textContent = `${imposter}’s word`;
     this.element('#imposter-word').textContent = round.pair.incorrect;

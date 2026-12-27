@@ -5,6 +5,7 @@ import { RecentPairs } from './RecentPairs';
 import { Round } from './Round';
 import { decide, type Verdict } from './Verdict';
 import { WordBank } from './WordBank';
+import { swapWords } from './WordPair';
 
 /** Everything the screens share: the word bank, the players and the round in play. */
 export class GameState {
@@ -41,7 +42,9 @@ export class GameState {
     this.recent.add(pair);
     const { count } = this.players;
     this.activeVerdict = null;
-    this.activeRound = new Round(pair, count, this.randomIndex(count));
+    // Either word can be the imposter's, so knowing a pair gives nothing away.
+    const dealt = this.randomIndex(2) === 1 ? swapWords(pair) : pair;
+    this.activeRound = new Round(dealt, count, this.randomIndex(count));
     return this.activeRound;
   }
 

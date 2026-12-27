@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { WORDS_EDITION } from '../../src/config/defaultWords';
 import { GameState } from '../../src/domain/GameState';
 import { pairKey } from '../../src/domain/WordPair';
 import { MemoryStorage } from './fakes';
@@ -8,7 +9,7 @@ const first = () => 0;
 describe('GameState', () => {
   it('starts with the built-in bank and four players', () => {
     const state = new GameState(new MemoryStorage(), first);
-    expect(state.bank.size).toBe(30);
+    expect(state.bank.size).toBe(248);
     expect(state.players.count).toBe(4);
   });
 
@@ -34,10 +35,20 @@ describe('GameState', () => {
     ]);
   });
 
-  it('does not repeat any of the last ten pairs', () => {
+  it('can give either word of a pair to the imposter', () => {
+    const deal = (swap: number) => {
+      const state = new GameState(new MemoryStorage(), (length) => (length === 2 ? swap : 0));
+      state.bank.replace([{ correct: 'Tea', incorrect: 'Mate' }]);
+      return state.startRound().pair;
+    };
+    expect(deal(0)).toEqual({ correct: 'Tea', incorrect: 'Mate' });
+    expect(deal(1)).toEqual({ correct: 'Mate', incorrect: 'Tea' });
+  });
+
+  it('goes through three quarters of the bank before a pair comes back', () => {
     const state = new GameState(new MemoryStorage(), first);
-    const keys = Array.from({ length: 11 }, () => pairKey(state.startRound().pair));
-    expect(new Set(keys).size).toBe(11);
+    const keys = Array.from({ length: 151 }, () => pairKey(state.startRound().pair));
+    expect(new Set(keys).size).toBe(151);
   });
 
   it('can still draw from a bank with a single pair', () => {
@@ -55,6 +66,7 @@ describe('GameState', () => {
 
   it('drops broken pairs found in storage and trims the rest', () => {
     const storage = new MemoryStorage();
+    storage.write('oww-bank-edition', WORDS_EDITION);
     storage.write('oww-bank', [{ correct: ' Tea ', incorrect: 'Mate' }, { correct: 'x' }, null]);
     const state = new GameState(storage, first);
     expect(state.bank.pairs).toEqual([{ correct: 'Tea', incorrect: 'Mate' }]);

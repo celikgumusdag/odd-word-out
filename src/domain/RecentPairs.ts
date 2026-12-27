@@ -1,4 +1,4 @@
-import { RECENT_PAIRS_LIMIT } from '../config/rules';
+import { RECENT_PAIRS } from '../config/rules';
 import type { Storage } from '../services/Storage';
 import { pairKey, type WordPair } from './WordPair';
 
@@ -17,14 +17,14 @@ export class RecentPairs {
 
   /** The pairs that may be drawn. Never empty when `pairs` isn't. */
   filter(pairs: readonly WordPair[]): readonly WordPair[] {
-    const keep = Math.min(RECENT_PAIRS_LIMIT, pairs.length - 1);
+    const keep = Math.min(RECENT_PAIRS.limit, Math.floor(pairs.length * RECENT_PAIRS.share));
     const blocked = new Set(keep > 0 ? this.keys.slice(-keep) : []);
     const fresh = pairs.filter((pair) => !blocked.has(pairKey(pair)));
     return fresh.length ? fresh : pairs;
   }
 
   add(pair: WordPair): void {
-    this.keys = [...this.keys, pairKey(pair)].slice(-RECENT_PAIRS_LIMIT);
+    this.keys = [...this.keys, pairKey(pair)].slice(-RECENT_PAIRS.limit);
     this.storage.write(STORAGE_KEY, this.keys);
   }
 }

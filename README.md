@@ -70,8 +70,9 @@ The imposter is not told their role. They must listen to the clues and blend in,
 | --- | --- |
 | You voted for the imposter | 1 |
 | Everyone except the imposter voted for the imposter | 5 each, instead of 1 |
+| You were the imposter and the table chose someone else | 3 |
 
-After a tie only the last vote counts. Points depend on your own vote, not on who the table chose. Scores add up over the rounds until you tap **Reset scores** on the player screen.
+After a tie only the last vote counts. A correct vote counts even when the table chose someone else. Scores add up over the rounds until you tap **Reset scores** on the player screen.
 
 The game can be played without a timer, or the group can use the discussion timer to keep the round moving.
 
@@ -96,7 +97,7 @@ If the button is not available, use the browser's own **Install app** or **Add t
 
 ### Word bank and saved data
 
-The built-in word bank contains related word pairs. The first word in a pair is given to most players; the second is given to the imposter. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or restore the defaults. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
+The built-in word bank contains almost 250 related word pairs. Each round decides at random which word of the pair goes to the imposter. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or restore the defaults. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
 
 The word bank, recently used pairs, player names and scores are saved in the browser's `localStorage` on that device. They are not uploaded to a game server. Clearing the browser's site data will remove them. If browser storage is unavailable, changes may only last for the current session.
 

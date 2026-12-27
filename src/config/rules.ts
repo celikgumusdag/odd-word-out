@@ -1,11 +1,17 @@
 export const PLAYERS = { min: 3, max: 20, default: 4 } as const;
 export const MAX_NAME_LENGTH = 12;
 
-/** For voting for the imposter: alone, or when every other player did too. */
-export const POINTS = { correctVote: 1, everyoneCorrect: 5 } as const;
+/**
+ * For voting for the imposter, alone or when every other player did too, and for the
+ * imposter when the table chooses someone else.
+ */
+export const POINTS = { correctVote: 1, everyoneCorrect: 5, escaped: 3 } as const;
 
-/** How many of the latest word pairs are kept from coming up again. */
-export const RECENT_PAIRS_LIMIT = 10;
+/**
+ * How many of the latest word pairs are kept from coming up again. In a small bank it is
+ * a share of the pairs instead, so the order never becomes predictable.
+ */
+export const RECENT_PAIRS = { limit: 150, share: 0.75 } as const;
 
 /** Freshly shown buttons stay locked this long, so a double tap can't skip a secret. */
 export const TAP_LOCK_MS = 600;

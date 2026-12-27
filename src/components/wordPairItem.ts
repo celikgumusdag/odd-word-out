@@ -22,9 +22,9 @@ export function wordPairItem(
   const words = document.createElement('span');
   const correct = document.createElement('b');
   correct.textContent = pair.correct;
-  const imposter = document.createElement('small');
-  imposter.textContent = `Imposter: ${pair.incorrect}`;
-  words.append(correct, imposter);
+  const second = document.createElement('small');
+  second.textContent = pair.incorrect;
+  words.append(correct, second);
 
   const editButton = createButton('Edit');
   editButton.addEventListener('click', onEdit);

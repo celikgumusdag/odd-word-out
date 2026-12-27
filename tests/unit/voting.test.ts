@@ -41,6 +41,12 @@ describe('decide', () => {
     expect(verdict).toMatchObject({ accused: 3, caught: true, unanimous: true });
   });
 
+  it('gives the imposter three points for getting away, next to any correct votes', () => {
+    const verdict = decide(ballotOf(1, 3, 1, 1), 3, first);
+    expect(verdict.points).toEqual([0, 1, 0, 3]);
+    expect(verdict).toMatchObject({ accused: 1, caught: false });
+  });
+
   it('refuses to settle a tie', () => {
     const ballot = ballotOf(3, 3, 0, 0);
     expect(ballot.tied).toBe(true);
