@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.4.1** | The app icon shows in Safari and in shared links | [compare](https://github.com/celikgumusdag/odd-word-out/compare/cfa15eb...54197f7) |
 | **1.4.0** | Readme changes completed | [compare](https://github.com/celikgumusdag/odd-word-out/compare/078f3fd...f496b4f) |
 | **1.3.14** | Rename README sections to Local development and Architecture | [compare](https://github.com/celikgumusdag/odd-word-out/compare/b2f6916...83c2b90) |
 | **1.3.13** | Move version notes to VERSIONS.md and shorten the README | [compare](https://github.com/celikgumusdag/odd-word-out/compare/beeba91...5dfb8b8) |
