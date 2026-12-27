@@ -1,7 +1,4 @@
-/**
- * Two related words. In a round, most players get `correct` and the imposter gets
- * `incorrect`; in the word bank the order has no meaning.
- */
+/** Two related words: most players get `correct`, the imposter gets `incorrect`. */
 export interface WordPair {
   readonly correct: string;
   readonly incorrect: string;
@@ -24,6 +21,7 @@ export function swapWords(pair: WordPair): WordPair {
   return { correct: pair.incorrect, incorrect: pair.correct };
 }
 
+/** The same for both orders of the two words. */
 export function pairKey(pair: WordPair): string {
-  return `${pair.correct}|${pair.incorrect}`.toLowerCase();
+  return [pair.correct.toLowerCase(), pair.incorrect.toLowerCase()].sort().join('|');
 }

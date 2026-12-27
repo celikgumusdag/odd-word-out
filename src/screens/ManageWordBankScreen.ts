@@ -2,7 +2,6 @@ import type { AppContext } from '../app/context';
 import { confirmOnSecondTap } from '../components/confirmOnSecondTap';
 import { createButton } from '../components/createButton';
 import { wordPairItem } from '../components/wordPairItem';
-import { defaultWords } from '../config/defaultWords';
 import { cleanPair, isValidPair, type WordPair } from '../domain/WordPair';
 import styles from '../styles/screens/manage-word-bank.css?inline';
 import template from '../templates/manage-word-bank.html?raw';
@@ -21,9 +20,7 @@ export class ManageWordBankScreen extends Screen {
     this.onClick('#cancel-edit', () => this.clearEditor());
     this.onClick('#save-and-go-back', () => this.finish());
     confirmOnSecondTap(this.button('#delete-all'), this.timeouts, () => this.commit([], ''));
-    confirmOnSecondTap(this.button('#reset-defaults'), this.timeouts, () => {
-      this.commit(defaultWords(), '');
-    });
+    confirmOnSecondTap(this.button('#reset-random'), this.timeouts, () => this.resetToRandom());
     this.renderList();
   }
 
@@ -81,6 +78,13 @@ export class ManageWordBankScreen extends Screen {
     this.updateEditor();
     this.renderList();
     this.setStatus(saved ? message : 'Changed for now, but this browser couldn’t save it.', undo);
+  }
+
+  private resetToRandom(): void {
+    const { bank } = this.app.state;
+    const before = [...bank.pairs];
+    const next = bank.randomPairs();
+    this.commit(next, `${next.length} new random pairs.`, () => this.commit(before, 'Restored.'));
   }
 
   private remove(index: number): void {

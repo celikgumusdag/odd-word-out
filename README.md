@@ -83,7 +83,7 @@ The game can be played without a timer, or the group can use the discussion time
 - Optional player names; without one you are simply Player 1, Player 2 and so on.
 - Private votes, a card reveal and a running score.
 - Built-in discussion timer with 1-, 3-, and 5-minute options, pause/resume, ticking, and a time-up alarm.
-- Customizable word pairs: add, edit, delete, or restore the built-in list.
+- Customizable word pairs: add, edit, delete, or draw a new random selection.
 - A press-and-hold cancel control helps prevent accidentally ending a round.
 - Installable as a web app in supported browsers.
 - Works offline after the app has been loaded and its files cached by the browser.
@@ -97,7 +97,7 @@ If the button is not available, use the browser's own **Install app** or **Add t
 
 ### Word bank and saved data
 
-The built-in word bank contains 250 related English word pairs. Each round decides at random which word of the pair goes to the imposter. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or restore the defaults. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
+The game comes with 250 related English word pairs. The word bank holds a random selection of 50 of them, and chance decides which word of each pair is the imposter's. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or tap **Reset to random** to swap the whole bank for 50 other pairs. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
 
 The word bank, recently used pairs, player names and scores are saved in the browser's `localStorage` on that device. They are not uploaded to a game server. Clearing the browser's site data will remove them. If browser storage is unavailable, changes may only last for the current session.
 

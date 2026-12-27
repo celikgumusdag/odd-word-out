@@ -1,6 +1,6 @@
 import type { WordPair } from '../domain/WordPair';
 
-const ORIGINAL_PAIRS: ReadonlyArray<readonly [string, string]> = [
+const PAIRS: ReadonlyArray<readonly [string, string]> = [
   ['Banana', 'Apple'],
   ['Coffee', 'Tea'],
   ['Beach', 'Desert'],
@@ -31,10 +31,7 @@ const ORIGINAL_PAIRS: ReadonlyArray<readonly [string, string]> = [
   ['Wedding', 'Birthday party'],
   ['Piano', 'Organ'],
   ['Subway', 'Bus'],
-];
 
-/** Added in the second edition of the word bank. Either word can go to the imposter. */
-const SECOND_EDITION_PAIRS: ReadonlyArray<readonly [string, string]> = [
   // Christmas and New Year
   ['Fireworks', 'Sparkler'],
   ['Champagne', 'Wine'],
@@ -270,28 +267,13 @@ const SECOND_EDITION_PAIRS: ReadonlyArray<readonly [string, string]> = [
   ['Diamond', 'Pearl'],
   ['Gold', 'Silver'],
   ['Fire', 'Lava'],
-];
 
-/** Completes the bank to 250 pairs. */
-const THIRD_EDITION_PAIRS: ReadonlyArray<readonly [string, string]> = [
+  // Kitchen cupboard and travel gear
   ['Cinnamon', 'Vanilla'],
   ['Compass', 'Map'],
 ];
 
-/** Every batch of pairs, oldest first. New pairs go in a new batch at the end. */
-const EDITIONS = [ORIGINAL_PAIRS, SECOND_EDITION_PAIRS, THIRD_EDITION_PAIRS];
-
-/** Goes up with every batch, so saved word banks can catch up once. */
-export const WORDS_EDITION = EDITIONS.length;
-
-/** A fresh copy of the built-in word bank. */
-export function defaultWords(): WordPair[] {
-  return wordsAddedAfter(0);
-}
-
-/** The built-in pairs that a word bank saved in the given edition doesn't know yet. */
-export function wordsAddedAfter(edition: number): WordPair[] {
-  return EDITIONS.slice(edition)
-    .flat()
-    .map(([correct, incorrect]) => ({ correct, incorrect }));
+/** All built-in pairs. A word bank shows a random selection of them. */
+export function allWords(): WordPair[] {
+  return PAIRS.map(([correct, incorrect]) => ({ correct, incorrect }));
 }

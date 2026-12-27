@@ -23,7 +23,7 @@ export function wordPairItem(
   const correct = document.createElement('b');
   correct.textContent = pair.correct;
   const second = document.createElement('small');
-  second.textContent = pair.incorrect;
+  second.textContent = `Imposter: ${pair.incorrect}`;
   words.append(correct, second);
 
   const editButton = createButton('Edit');

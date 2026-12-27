@@ -1,47 +1,65 @@
 import { describe, expect, it } from 'vitest';
-import { defaultWords, WORDS_EDITION, wordsAddedAfter } from '../../src/config/defaultWords';
+import { allWords } from '../../src/config/defaultWords';
 import { WordBank } from '../../src/domain/WordBank';
 import { isValidPair, pairKey, swapWords } from '../../src/domain/WordPair';
 import { MemoryStorage } from './fakes';
 
+const first = () => 0;
+const last = (length: number) => length - 1;
 const mine = { correct: 'Kiwi', incorrect: 'Mango' };
 
 describe('built-in words', () => {
-  it('are valid, short enough for the card and never the same pair twice', () => {
-    const words = defaultWords();
+  it('are 250 valid pairs, short enough for the card and never the same pair twice', () => {
+    const words = allWords();
     expect(words).toHaveLength(250);
     expect(words.every(isValidPair)).toBe(true);
-    const keys = words.map((pair) => [pairKey(pair), pairKey(swapWords(pair))].sort()[0]);
-    expect(keys.filter((key, index) => keys.indexOf(key) !== index)).toEqual([]);
+    expect(new Set(words.map(pairKey)).size).toBe(250);
     const all = words.flatMap((pair) => [pair.correct, pair.incorrect]);
     expect(all.filter((word) => word.length > 16)).toEqual([]);
   });
 });
 
-describe('a word bank saved before the new words', () => {
-  it('gets them once, keeping its own pairs and earlier deletions', () => {
+describe('WordBank', () => {
+  it('starts with 50 random built-in pairs and remembers them', () => {
     const storage = new MemoryStorage();
-    storage.write('oww-bank', [mine, { correct: 'Sparkler', incorrect: 'Fireworks' }]);
-    const bank = new WordBank(storage);
-    expect(bank.pairs[0]).toEqual(mine);
-    expect(bank.size).toBe(wordsAddedAfter(1).length + 1);
-    expect(bank.pairs.some((pair) => pair.correct === 'Banana')).toBe(false);
-
-    bank.replace([mine]);
-    expect(new WordBank(storage).pairs).toEqual([mine]);
+    const { pairs } = new WordBank(storage, last);
+    expect(new Set(pairs.map(pairKey)).size).toBe(50);
+    expect(new WordBank(storage, first).pairs).toEqual(pairs);
   });
 
-  it('only gets the pairs that are newer than its own edition', () => {
+  it('draws 50 pairs that are not in the bank yet', () => {
+    const bank = new WordBank(new MemoryStorage(), first);
+    const current = new Set(bank.pairs.map(pairKey));
+    const drawn = bank.randomPairs();
+    expect(drawn).toHaveLength(50);
+    expect(drawn.filter((pair) => current.has(pairKey(pair)))).toEqual([]);
+  });
+
+  it('lets chance decide which word is the imposter’s', () => {
+    const [pair] = allWords();
+    const draw = (swap: number) => {
+      const bank = new WordBank(new MemoryStorage(), (length) => (length === 2 ? swap : 0));
+      return bank.pairs[0];
+    };
+    expect(draw(0)).toEqual(pair);
+    expect(draw(1)).toEqual(pair && swapWords(pair));
+  });
+
+  it('shrinks an older, complete bank to 50 once, keeping the player’s own pairs', () => {
     const storage = new MemoryStorage();
-    storage.write('oww-bank', [mine]);
-    storage.write('oww-bank-edition', 2);
-    expect(new WordBank(storage).pairs).toEqual([mine, ...wordsAddedAfter(2)]);
-    expect(storage.read('oww-bank-edition')).toBe(WORDS_EDITION);
+    storage.write('oww-bank', [mine, ...allWords()]);
+    storage.write('oww-bank-edition', 3);
+    const bank = new WordBank(storage, first);
+    expect(bank.size).toBe(50);
+    expect(bank.pairs[0]).toEqual(mine);
+
+    bank.replace([mine]);
+    expect(new WordBank(storage, first).pairs).toEqual([mine]);
   });
 
   it('stays empty when its owner emptied it', () => {
     const storage = new MemoryStorage();
     storage.write('oww-bank', []);
-    expect(new WordBank(storage).size).toBe(0);
+    expect(new WordBank(storage, first).size).toBe(0);
   });
 });

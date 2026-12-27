@@ -1,12 +1,12 @@
 <section class="bank-screen">
   <header>
     <h1>Manage word bank</h1>
-    <p>Add related word pairs. Each round decides at random which of the two goes to the imposter.</p>
+    <p>Add two related words. Everyone gets the word, except the imposter.</p>
   </header>
   <div class="bank-editor">
-    <label for="correct-word">First word</label>
+    <label for="correct-word">The word</label>
     <input id="correct-word" type="text" autocomplete="off">
-    <label for="imposter-word">Second word</label>
+    <label for="imposter-word">The imposter word</label>
     <input id="imposter-word" type="text" autocomplete="off">
     <div class="row">
       <button id="save-word" class="main" type="button">Add word</button>
@@ -19,7 +19,7 @@
   <footer class="bank-footer">
     <div class="row">
       <button id="delete-all" class="danger" type="button">Delete all</button>
-      <button id="reset-defaults" type="button">Reset to defaults</button>
+      <button id="reset-random" type="button">Reset to random</button>
     </div>
     <button id="save-and-go-back" class="main" type="button">✓ Save and go back</button>
   </footer>

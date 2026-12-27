@@ -7,6 +7,9 @@ export const MAX_NAME_LENGTH = 12;
  */
 export const POINTS = { correctVote: 1, everyoneCorrect: 5, escaped: 3 } as const;
 
+/** How many of the built-in pairs are in the word bank at a time. */
+export const BANK_SIZE = 50;
+
 /**
  * How many of the latest word pairs are kept from coming up again. In a small bank it is
  * a share of the pairs instead, so the order never becomes predictable.
