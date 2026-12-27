@@ -13,3 +13,5 @@
 - A new screen needs a class in `src/screens`, a template, a stylesheet, and an entry in `ScreenName` and `src/app/screens.ts`.
 
 Please don't edit version numbers; the Deploy workflow does that and writes the version notes from your commit messages.
+
+`scripts/badges.mjs` draws the README badges; no outside badge service is used. They follow new versions by themselves.
