@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.5.1** | Add FUNDING.yml | [compare](https://github.com/celikgumusdag/odd-word-out/compare/fa59a15...3d834fa) |
 | **1.5.0** | New minor version, with a picture and an invitation for shared links | [compare](https://github.com/celikgumusdag/odd-word-out/compare/61547ab...fd712f6) |
 | **1.4.13** | Shared links show a picture and an invitation | [compare](https://github.com/celikgumusdag/odd-word-out/compare/dabad3d...2ed2ce7) |
 | **1.4.12** | Current phone and tablet screenshots, one layout for the technical sections | [compare](https://github.com/celikgumusdag/odd-word-out/compare/68399b9...c2115f6) |
