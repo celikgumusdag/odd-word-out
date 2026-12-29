@@ -169,3 +169,11 @@ public/           # Icons, logo and web app manifest
 tests/unit/       # Vitest
 tests/e2e/        # Playwright
 ```
+
+## Support
+
+<p align="center">Enjoying the game? You can support its development.</p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/celikgumusdag"><img src="docs/sponsor.svg" alt="Sponsor me" width="180"></a>
+</p>
