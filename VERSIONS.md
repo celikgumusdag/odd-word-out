@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.6.1** | Show the app icon on the iPhone Home Screen | [compare](https://github.com/celikgumusdag/odd-word-out/compare/5536e67...6311d77) |
 | **1.6.0** | Add a Support section with a sponsor button | [compare](https://github.com/celikgumusdag/odd-word-out/compare/af8af40...6fe7863) |
 | **1.5.1** | Add FUNDING.yml | [compare](https://github.com/celikgumusdag/odd-word-out/compare/fa59a15...3d834fa) |
 | **1.5.0** | New minor version, with a picture and an invitation for shared links | [compare](https://github.com/celikgumusdag/odd-word-out/compare/61547ab...fd712f6) |
