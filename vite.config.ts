@@ -56,10 +56,33 @@ function deploymentVersion(sha = process.env.GITHUB_SHA): Plugin {
   };
 }
 
+/**
+ * iOS 27 often fails to download the linked icon for "Add to Home Screen" and
+ * shows a letter instead, so the build writes the icon into the page itself.
+ */
+function inlineTouchIcon(): Plugin {
+  const link = '<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">';
+  return {
+    name: 'inline-touch-icon',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        if (!html.includes(link)) throw new Error('index.html has no apple-touch-icon link');
+        const icon = readFileSync('public/icons/apple-touch-icon.png', 'base64');
+        return html.replace(
+          link,
+          `<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,${icon}">`,
+        );
+      },
+    },
+  };
+}
+
 export default defineConfig({
   // Relative URLs, so the build works under any path (GitHub Pages serves /odd-word-out/).
   base: './',
-  plugins: [deploymentVersion(), serviceWorker()],
+  plugins: [deploymentVersion(), inlineTouchIcon(), serviceWorker()],
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   // Keeps the CSS readable for iPhones older than the Vite default.
   build: { cssTarget: 'safari15' },
