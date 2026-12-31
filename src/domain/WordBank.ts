@@ -1,4 +1,5 @@
 import { allWords } from '../config/defaultWords';
+import { RETIRED_PAIR_KEYS } from '../config/retiredWords';
 import { BANK_SIZE } from '../config/rules';
 import type { RandomIndex } from '../services/random';
 import type { Storage } from '../services/Storage';
@@ -6,8 +7,8 @@ import { cleanPair, isValidPair, pairKey, swapWords, type WordPair } from './Wor
 
 const STORAGE_KEY = 'oww-bank';
 const EDITION_KEY = 'oww-bank-edition';
-/** Banks saved before this edition held every built-in pair instead of a selection. */
-const EDITION = 4;
+/** Banks saved before this edition hold English built-in pairs, and before 4 all of them. */
+const EDITION = 5;
 
 /** The word pairs rounds are drawn from. */
 export class WordBank {
@@ -24,7 +25,7 @@ export class WordBank {
       return;
     }
     this.items = saved.filter(isValidPair).map(cleanPair);
-    if (storage.read(EDITION_KEY) !== EDITION) this.shrinkToSelection();
+    if (storage.read(EDITION_KEY) !== EDITION) this.renewBuiltIns();
   }
 
   get pairs(): readonly WordPair[] {
@@ -59,10 +60,9 @@ export class WordBank {
   }
 
   /** Keeps the player's own pairs and fills up with built-in ones. An emptied bank stays empty. */
-  private shrinkToSelection(): void {
+  private renewBuiltIns(): void {
     if (this.items.length > 0) {
-      const builtIn = new Set(allWords().map(pairKey));
-      this.items = this.items.filter((pair) => !builtIn.has(pairKey(pair)));
+      this.items = this.items.filter((pair) => !RETIRED_PAIR_KEYS.has(pairKey(pair)));
       this.items.push(...this.randomPairs(BANK_SIZE - this.items.length));
     }
     this.replace(this.items);

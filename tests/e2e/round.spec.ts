@@ -56,16 +56,18 @@ test('tells the imposter their role when the box is ticked, and asks again after
   await button(game, 'Start round').click();
 
   const cards: string[] = [];
+  const roles: number[] = [];
   for (let player = 1; player <= 3; player++) {
     await tapWhenUnlocked(game, 'Reveal my word');
-    const card = await game.locator('#secret-word').innerText();
-    cards.push(card);
-    const owner = card === 'Imposter' ? 'you are the' : 'your word is';
+    cards.push(await game.locator('#secret-word').innerText());
+    const told = await game.locator('#imposter-role').isVisible();
+    if (told) roles.push(player - 1);
+    const owner = told ? 'you are the' : 'your word is';
     await expect(game.getByText(`Player ${player}, ${owner}`)).toBeVisible();
     await tapWhenUnlocked(game, 'Next');
   }
-  expect(cards.filter((card) => card === 'Imposter')).toHaveLength(1);
-  const imposter = cards.indexOf('Imposter');
+  expect(roles).toHaveLength(1);
+  const imposter = roles[0] ?? 0;
 
   await button(game, 'Start voting').click();
   for (let voter = 0; voter < 3; voter++) {
@@ -74,16 +76,16 @@ test('tells the imposter their role when the box is ticked, and asks again after
     await button(game, 'Confirm vote').click();
   }
   await game.clock.runFor(2600);
-  await tapWhenUnlocked(game, 'Show the word');
+  await tapWhenUnlocked(game, 'Show the words');
   await expect(game.locator('#correct-word')).toHaveText(cards[(imposter + 1) % 3] ?? '');
-  await expect(game.locator('#imposter-word')).toBeHidden();
+  await expect(game.locator('#imposter-word')).toHaveText(cards[imposter] ?? '');
 
   await expect(box).toBeChecked();
   await box.uncheck();
   await tapWhenUnlocked(game, 'Play again');
   for (let player = 0; player < 3; player++) {
     await tapWhenUnlocked(game, 'Reveal my word');
-    await expect(game.locator('#secret-word')).not.toHaveText('Imposter');
+    await expect(game.locator('#imposter-role')).toBeHidden();
     await tapWhenUnlocked(game, 'Next');
   }
 });

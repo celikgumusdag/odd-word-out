@@ -42,9 +42,9 @@
 | :---: | :---: | :---: | :---: |
 | <img src="screenshots/discuss.jpg" alt="Discussion screen with timer controls" width="160"> | <img src="screenshots/vote.jpg" alt="Player 1 choosing which player to vote for" width="160"> | <img src="screenshots/reveal.jpg" alt="All cards turned over, showing the imposter" width="160"> | <img src="screenshots/round-result.jpg" alt="Round result showing both words and the scores" width="160"> |
 
-| Imposter mode on | The imposter’s card | One word at the end |
+| Imposter mode on | The imposter’s card | Both words at the end |
 | :---: | :---: | :---: |
-| <img src="screenshots/imposter-mode.jpg" alt="Player count screen with the imposter box ticked" width="160"> | <img src="screenshots/imposter-card.jpg" alt="Card telling Player 2 they are the imposter" width="160"> | <img src="screenshots/imposter-result.jpg" alt="Round result showing one word and the scores" width="160"> |
+| <img src="screenshots/imposter-mode.jpg" alt="Player count screen with the imposter box ticked" width="160"> | <img src="screenshots/imposter-card.jpg" alt="Card telling Player 2 they are the imposter" width="160"> | <img src="screenshots/imposter-result.jpg" alt="Round result showing both words and the scores" width="160"> |
 
 ### Tablet
 
@@ -60,7 +60,7 @@ Odd Word Out is a social deduction game designed for a group gathered around a s
 
 By default the imposter is not told their role. They must listen to the clues and blend in, while everyone else tries to identify the player whose word does not match.
 
-Tick **Imposter knows they’re the imposter** before the first round, or next to **Play again** after any round, to change that: the imposter’s card then says **Imposter** instead of showing a word. The choice is remembered.
+Tick **Imposter knows they’re the imposter** before the first round, or next to **Play again** after any round, to change that: the imposter’s card then says **Imposter** above their own word, which hints at the topic. The choice is remembered.
 
 ### How to play
 
@@ -104,7 +104,7 @@ If the button is not available, use the browser's own **Install app** or **Add t
 
 ### Word bank and saved data
 
-The game comes with 250 related English word pairs. The word bank holds a random selection of 50 of them, and chance decides which word of each pair is the imposter's. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or tap **Reset to random** to swap the whole bank for 50 other pairs. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
+The game comes with 250 related Turkish word pairs. The word bank holds a random selection of 50 of them, and chance decides which word of each pair is the imposter's. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or tap **Reset to random** to swap the whole bank for 50 other pairs. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
 
 The word bank, recently used pairs, player names, scores and the imposter setting are saved in the browser's `localStorage` on that device. They are not uploaded to a game server. Clearing the browser's site data will remove them. If browser storage is unavailable, changes may only last for the current session.
 

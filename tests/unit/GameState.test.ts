@@ -23,7 +23,7 @@ describe('GameState', () => {
   it('gives only the imposter the other word', () => {
     const state = new GameState(new MemoryStorage(), (length) => length - 1);
     const round = state.startRound();
-    const words: (string | null)[] = [];
+    const words: string[] = [];
     do words.push(round.currentWord);
     while (round.nextPlayer());
     expect(words).toEqual([
@@ -34,17 +34,21 @@ describe('GameState', () => {
     ]);
   });
 
-  it('gives the imposter no word when they may know their role', () => {
+  it('tells only the imposter their role, next to their word', () => {
     const storage = new MemoryStorage();
     const state = new GameState(storage, (length) => length - 1);
     expect(state.settings.imposterKnows).toBe(false);
     state.settings.imposterKnows = true;
     const round = state.startRound();
-    const words: (string | null)[] = [];
-    do words.push(round.currentWord);
-    while (round.nextPlayer());
-    const { correct } = round.pair;
-    expect(words).toEqual([correct, correct, correct, null]);
+    const words: string[] = [];
+    const told: boolean[] = [];
+    do {
+      words.push(round.currentWord);
+      told.push(round.tellsRole);
+    } while (round.nextPlayer());
+    const { correct, incorrect } = round.pair;
+    expect(words).toEqual([correct, correct, correct, incorrect]);
+    expect(told).toEqual([false, false, false, true]);
 
     state.settings.imposterKnows = false;
     expect(round.imposterKnows).toBe(true);
@@ -78,7 +82,7 @@ describe('GameState', () => {
 
   it('drops broken pairs found in storage and trims the rest', () => {
     const storage = new MemoryStorage();
-    storage.write('oww-bank-edition', 4);
+    storage.write('oww-bank-edition', 5);
     storage.write('oww-bank', [{ correct: ' Tea ', incorrect: 'Mate' }, { correct: 'x' }, null]);
     const state = new GameState(storage, first);
     expect(state.bank.pairs).toEqual([{ correct: 'Tea', incorrect: 'Mate' }]);

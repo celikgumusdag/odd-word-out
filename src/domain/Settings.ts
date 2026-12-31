@@ -13,7 +13,7 @@ export class Settings {
     this.tellImposter = saved.imposterKnows === true;
   }
 
-  /** True when the imposter is told their role instead of getting a word. */
+  /** True when the imposter is told their role, next to their word. */
   get imposterKnows(): boolean {
     return this.tellImposter;
   }

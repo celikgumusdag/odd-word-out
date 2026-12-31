@@ -23,13 +23,8 @@ export class ResultScreen extends Screen {
       ? `Everyone found the imposter: ${POINTS.everyoneCorrect} points each!`
       : `${POINTS.escaped} points for fooling the table!`;
     this.element('#correct-word').textContent = round.pair.correct;
-    const label = this.element('#imposter-word-label');
-    const word = this.element('#imposter-word');
-    label.hidden = word.hidden = round.imposterKnows;
-    if (!round.imposterKnows) {
-      label.textContent = `${imposter}’s word`;
-      word.textContent = round.pair.incorrect;
-    }
+    this.element('#imposter-word-label').textContent = `${imposter}’s word`;
+    this.element('#imposter-word').textContent = round.pair.incorrect;
     this.renderScores();
 
     imposterKnowsToggle(this.element('#imposter-knows'), this.app.state.settings);

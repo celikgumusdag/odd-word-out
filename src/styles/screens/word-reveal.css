@@ -8,3 +8,13 @@
 .word-reveal-screen .card {
   flex: 1;
 }
+
+#imposter-role p {
+  margin-top: 28px;
+  color: var(--on);
+}
+
+/* The role comes first; the word is the hint below it. */
+#imposter-role:not([hidden]) + .word {
+  font-size: clamp(1.9rem, 9vw, 2.7rem);
+}
