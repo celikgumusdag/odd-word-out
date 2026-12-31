@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.7.0** | Add an optional mode where the imposter knows they are the imposter | [compare](https://github.com/celikgumusdag/odd-word-out/compare/8dfa1f6...ff8c4ac) |
 | **1.6.1** | Show the app icon on the iPhone Home Screen | [compare](https://github.com/celikgumusdag/odd-word-out/compare/5536e67...6311d77) |
 | **1.6.0** | Add a Support section with a sponsor button | [compare](https://github.com/celikgumusdag/odd-word-out/compare/af8af40...6fe7863) |
 | **1.5.1** | Add FUNDING.yml | [compare](https://github.com/celikgumusdag/odd-word-out/compare/fa59a15...3d834fa) |
