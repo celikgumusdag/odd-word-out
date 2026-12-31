@@ -42,6 +42,10 @@
 | :---: | :---: | :---: | :---: |
 | <img src="screenshots/discuss.jpg" alt="Discussion screen with timer controls" width="160"> | <img src="screenshots/vote.jpg" alt="Player 1 choosing which player to vote for" width="160"> | <img src="screenshots/reveal.jpg" alt="All cards turned over, showing the imposter" width="160"> | <img src="screenshots/round-result.jpg" alt="Round result showing both words and the scores" width="160"> |
 
+| Imposter mode on | The imposter’s card | One word at the end |
+| :---: | :---: | :---: |
+| <img src="screenshots/imposter-mode.jpg" alt="Player count screen with the imposter box ticked" width="160"> | <img src="screenshots/imposter-card.jpg" alt="Card telling Player 2 they are the imposter" width="160"> | <img src="screenshots/imposter-result.jpg" alt="Round result showing one word and the scores" width="160"> |
+
 ### Tablet
 
 | Choose players | Vote one by one | The reveal | Words and scores |
