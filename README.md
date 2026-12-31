@@ -54,7 +54,9 @@ Made for phones and tablets. It works in a desktop browser too.
 
 Odd Word Out is a social deduction game designed for a group gathered around a single phone. There are no accounts, sign-ups, or companion devices. At the start of each round, the game assigns most players the same word and one player a related but different word. The different-word player is the imposter.
 
-The imposter is not told their role. They must listen to the clues and blend in, while everyone else tries to identify the player whose word does not match.
+By default the imposter is not told their role. They must listen to the clues and blend in, while everyone else tries to identify the player whose word does not match.
+
+Tick **Imposter knows they’re the imposter** before the first round, or next to **Play again** after any round, to change that: the imposter’s card then says **Imposter** instead of showing a word. The choice is remembered.
 
 ### How to play
 
@@ -100,7 +102,7 @@ If the button is not available, use the browser's own **Install app** or **Add t
 
 The game comes with 250 related English word pairs. The word bank holds a random selection of 50 of them, and chance decides which word of each pair is the imposter's. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or tap **Reset to random** to swap the whole bank for 50 other pairs. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
 
-The word bank, recently used pairs, player names and scores are saved in the browser's `localStorage` on that device. They are not uploaded to a game server. Clearing the browser's site data will remove them. If browser storage is unavailable, changes may only last for the current session.
+The word bank, recently used pairs, player names, scores and the imposter setting are saved in the browser's `localStorage` on that device. They are not uploaded to a game server. Clearing the browser's site data will remove them. If browser storage is unavailable, changes may only last for the current session.
 
 ### Offline support and privacy
 
@@ -141,7 +143,7 @@ flowchart TD
   App --> Router
   Router --> Screens
   Screens --> Components
-  Screens --> Domain["Domain: GameState, Players, WordBank, Round, Ballot, Verdict, CountdownTimer"]
+  Screens --> Domain["Domain: GameState, Players, Settings, WordBank, Round, Ballot, Verdict, CountdownTimer"]
   App --> Services["Services: storage, random, sounds, install, network, service worker"]
   Domain --> Services
 ```

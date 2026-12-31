@@ -7,14 +7,17 @@ export class Round {
   readonly playerCount: number;
   /** Zero-based seat of the imposter. */
   readonly imposter: number;
+  /** True when the imposter is told their role instead of getting a word. */
+  readonly imposterKnows: boolean;
   private currentBallot: Ballot;
   private ballotCount = 1;
   private turn = 0;
 
-  constructor(pair: WordPair, playerCount: number, imposter: number) {
+  constructor(pair: WordPair, playerCount: number, imposter: number, imposterKnows = false) {
     this.pair = pair;
     this.playerCount = playerCount;
     this.imposter = imposter;
+    this.imposterKnows = imposterKnows;
     this.currentBallot = new Ballot(playerCount);
   }
 
@@ -37,7 +40,9 @@ export class Round {
     return this.turn;
   }
 
-  get currentWord(): string {
+  /** What the current player finds on their card; null for an imposter who is told their role. */
+  get currentWord(): string | null {
+    if (this.imposterKnows && this.turn === this.imposter) return null;
     return this.turn === this.imposter ? this.pair.incorrect : this.pair.correct;
   }
 

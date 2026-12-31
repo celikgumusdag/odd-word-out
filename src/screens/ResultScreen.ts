@@ -1,4 +1,5 @@
 import type { AppContext } from '../app/context';
+import { imposterKnowsToggle } from '../components/imposterKnowsToggle';
 import { unlockAfterDelay } from '../components/unlockAfterDelay';
 import { POINTS } from '../config/rules';
 import styles from '../styles/screens/result.css?inline';
@@ -22,10 +23,16 @@ export class ResultScreen extends Screen {
       ? `Everyone found the imposter: ${POINTS.everyoneCorrect} points each!`
       : `${POINTS.escaped} points for fooling the table!`;
     this.element('#correct-word').textContent = round.pair.correct;
-    this.element('#imposter-word-label').textContent = `${imposter}’s word`;
-    this.element('#imposter-word').textContent = round.pair.incorrect;
+    const label = this.element('#imposter-word-label');
+    const word = this.element('#imposter-word');
+    label.hidden = word.hidden = round.imposterKnows;
+    if (!round.imposterKnows) {
+      label.textContent = `${imposter}’s word`;
+      word.textContent = round.pair.incorrect;
+    }
     this.renderScores();
 
+    imposterKnowsToggle(this.element('#imposter-knows'), this.app.state.settings);
     unlockAfterDelay(this.button('#play-again'), this.timeouts);
     this.onClick('#play-again', () => {
       this.app.state.startRound();

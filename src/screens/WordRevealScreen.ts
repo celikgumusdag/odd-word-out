@@ -13,8 +13,11 @@ export class WordRevealScreen extends Screen {
 
   protected onMount(): void {
     const { players, round } = this.app.state;
-    this.element('#word-owner').textContent = `${players.label(round.playerIndex)}, your word is`;
-    this.element('#secret-word').textContent = round.currentWord;
+    const word = round.currentWord;
+    const player = players.label(round.playerIndex);
+    this.element('#word-owner').textContent =
+      word === null ? `${player}, you are the` : `${player}, your word is`;
+    this.element('#secret-word').textContent = word ?? 'Imposter';
     unlockAfterDelay(this.button('#next-player'), this.timeouts);
     this.onClick('#next-player', () => {
       this.app.navigate(round.nextPlayer() ? 'wordSelector' : 'discussVote');

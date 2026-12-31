@@ -190,6 +190,27 @@ input {
   font: inherit;
 }
 
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.check input {
+  flex: none;
+  width: 26px;
+  min-height: 0;
+  height: 26px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
 .urgent {
   color: var(--red);
 }

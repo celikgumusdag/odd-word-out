@@ -23,7 +23,7 @@ describe('GameState', () => {
   it('gives only the imposter the other word', () => {
     const state = new GameState(new MemoryStorage(), (length) => length - 1);
     const round = state.startRound();
-    const words: string[] = [];
+    const words: (string | null)[] = [];
     do words.push(round.currentWord);
     while (round.nextPlayer());
     expect(words).toEqual([
@@ -32,6 +32,29 @@ describe('GameState', () => {
       round.pair.correct,
       round.pair.incorrect,
     ]);
+  });
+
+  it('gives the imposter no word when they may know their role', () => {
+    const storage = new MemoryStorage();
+    const state = new GameState(storage, (length) => length - 1);
+    expect(state.settings.imposterKnows).toBe(false);
+    state.settings.imposterKnows = true;
+    const round = state.startRound();
+    const words: (string | null)[] = [];
+    do words.push(round.currentWord);
+    while (round.nextPlayer());
+    const { correct } = round.pair;
+    expect(words).toEqual([correct, correct, correct, null]);
+
+    state.settings.imposterKnows = false;
+    expect(round.imposterKnows).toBe(true);
+    expect(state.startRound().imposterKnows).toBe(false);
+  });
+
+  it('remembers whether the imposter may know their role', () => {
+    const storage = new MemoryStorage();
+    new GameState(storage, first).settings.imposterKnows = true;
+    expect(new GameState(storage, first).settings.imposterKnows).toBe(true);
   });
 
   it('goes through three quarters of the bank before a pair comes back', () => {

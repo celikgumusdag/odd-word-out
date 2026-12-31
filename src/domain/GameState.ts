@@ -3,13 +3,15 @@ import type { Storage } from '../services/Storage';
 import { Players } from './Players';
 import { RecentPairs } from './RecentPairs';
 import { Round } from './Round';
+import { Settings } from './Settings';
 import { decide, type Verdict } from './Verdict';
 import { WordBank } from './WordBank';
 
-/** Everything the screens share: the word bank, the players and the round in play. */
+/** Everything the screens share: the word bank, the players, the settings and the round in play. */
 export class GameState {
   readonly bank: WordBank;
   readonly players: Players;
+  readonly settings: Settings;
   private readonly recent: RecentPairs;
   private readonly randomIndex: RandomIndex;
   private activeRound: Round | null = null;
@@ -18,6 +20,7 @@ export class GameState {
   constructor(storage: Storage, randomIndex: RandomIndex) {
     this.bank = new WordBank(storage, randomIndex);
     this.players = new Players(storage);
+    this.settings = new Settings(storage);
     this.recent = new RecentPairs(storage);
     this.randomIndex = randomIndex;
   }
@@ -41,7 +44,7 @@ export class GameState {
     this.recent.add(pair);
     const { count } = this.players;
     this.activeVerdict = null;
-    this.activeRound = new Round(pair, count, this.randomIndex(count));
+    this.activeRound = new Round(pair, count, this.randomIndex(count), this.settings.imposterKnows);
     return this.activeRound;
   }
 

@@ -24,6 +24,7 @@ export class RevealScreen extends Screen {
 
     const votes = `${round.ballot.votesFor(verdict.accused)} of ${round.playerCount} votes`;
     this.announce(`You chose ${players.label(verdict.accused)}`, `${votes}. Were you right?`);
+    if (round.imposterKnows) this.button('#show-words').textContent = 'Show the word';
     this.onClick('#show-words', () => this.app.navigate('result'));
     this.timeouts.after(REVEAL_DELAY_MS, () => this.reveal(cards));
   }

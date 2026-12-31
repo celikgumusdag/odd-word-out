@@ -1,5 +1,6 @@
 import type { AppContext } from '../app/context';
 import { confirmOnSecondTap } from '../components/confirmOnSecondTap';
+import { imposterKnowsToggle } from '../components/imposterKnowsToggle';
 import { MAX_NAME_LENGTH, PLAYERS } from '../config/rules';
 import styles from '../styles/screens/player-selector.css?inline';
 import template from '../templates/player-selector.html?raw';
@@ -18,6 +19,7 @@ export class PlayerSelectorScreen extends Screen {
       this.app.state.startRound();
       this.app.navigate('wordSelector');
     });
+    imposterKnowsToggle(this.element('#imposter-knows'), this.app.state.settings);
     confirmOnSecondTap(this.button('#reset-scores'), this.timeouts, () => {
       this.app.state.players.resetScores();
       this.render();

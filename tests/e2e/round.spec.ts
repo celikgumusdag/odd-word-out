@@ -45,6 +45,49 @@ test('plays a full round and reveals the one player with a different word', asyn
   await expect(game.getByText('Player 1 of 3')).toBeVisible();
 });
 
+test('tells the imposter their role when the box is ticked, and asks again after the round', async ({
+  game,
+}) => {
+  await openPlayerSelector(game);
+  const box = game.getByLabel('Imposter knows they’re the imposter');
+  await expect(box).not.toBeChecked();
+  await box.check();
+  await button(game, 'Fewer players').click();
+  await button(game, 'Start round').click();
+
+  const cards: string[] = [];
+  for (let player = 1; player <= 3; player++) {
+    await tapWhenUnlocked(game, 'Reveal my word');
+    const card = await game.locator('#secret-word').innerText();
+    cards.push(card);
+    const owner = card === 'Imposter' ? 'you are the' : 'your word is';
+    await expect(game.getByText(`Player ${player}, ${owner}`)).toBeVisible();
+    await tapWhenUnlocked(game, 'Next');
+  }
+  expect(cards.filter((card) => card === 'Imposter')).toHaveLength(1);
+  const imposter = cards.indexOf('Imposter');
+
+  await button(game, 'Start voting').click();
+  for (let voter = 0; voter < 3; voter++) {
+    const suspect = voter === imposter ? (imposter + 1) % 3 : imposter;
+    await button(game, `Player ${suspect + 1}`).click();
+    await button(game, 'Confirm vote').click();
+  }
+  await game.clock.runFor(2600);
+  await tapWhenUnlocked(game, 'Show the word');
+  await expect(game.locator('#correct-word')).toHaveText(cards[(imposter + 1) % 3] ?? '');
+  await expect(game.locator('#imposter-word')).toBeHidden();
+
+  await expect(box).toBeChecked();
+  await box.uncheck();
+  await tapWhenUnlocked(game, 'Play again');
+  for (let player = 0; player < 3; player++) {
+    await tapWhenUnlocked(game, 'Reveal my word');
+    await expect(game.locator('#secret-word')).not.toHaveText('Imposter');
+    await tapWhenUnlocked(game, 'Next');
+  }
+});
+
 test('votes again after a tie', async ({ game }) => {
   await openPlayerSelector(game);
   await button(game, 'Start round').click();
