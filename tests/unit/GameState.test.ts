@@ -82,7 +82,7 @@ describe('GameState', () => {
 
   it('drops broken pairs found in storage and trims the rest', () => {
     const storage = new MemoryStorage();
-    storage.write('oww-bank-edition', 5);
+    storage.write('oww-bank-edition', 6);
     storage.write('oww-bank', [{ correct: ' Tea ', incorrect: 'Mate' }, { correct: 'x' }, null]);
     const state = new GameState(storage, first);
     expect(state.bank.pairs).toEqual([{ correct: 'Tea', incorrect: 'Mate' }]);

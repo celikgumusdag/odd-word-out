@@ -104,7 +104,7 @@ If the button is not available, use the browser's own **Install app** or **Add t
 
 ### Word bank and saved data
 
-The game comes with 250 related Turkish word pairs. The word bank holds a random selection of 50 of them, and chance decides which word of each pair is the imposter's. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or tap **Reset to random** to swap the whole bank for 50 other pairs. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
+The game comes with 250 related English word pairs. The word bank holds a random selection of 50 of them, and chance decides which word of each pair is the imposter's. A pair stays away until most of the bank has been played. Choose **Manage word bank** to add or edit a pair, delete individual pairs, or tap **Reset to random** to swap the whole bank for 50 other pairs. Swipe right on a pair to delete it or left to edit it on touch-enabled devices.
 
 The word bank, recently used pairs, player names, scores and the imposter setting are saved in the browser's `localStorage` on that device. They are not uploaded to a game server. Clearing the browser's site data will remove them. If browser storage is unavailable, changes may only last for the current session.
 

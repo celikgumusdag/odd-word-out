@@ -45,10 +45,14 @@ describe('WordBank', () => {
     expect(draw(1)).toEqual(pair && swapWords(pair));
   });
 
-  it('replaces the old English pairs with Turkish ones, keeping the player’s own pairs', () => {
+  it('replaces the Turkish pairs of 1.8 with English ones, keeping the player’s own pairs', () => {
     const storage = new MemoryStorage();
-    storage.write('oww-bank', [mine, { correct: 'Tea', incorrect: 'Coffee' }]);
-    storage.write('oww-bank-edition', 4);
+    storage.write('oww-bank', [
+      mine,
+      { correct: 'Çay', incorrect: 'Kahve' },
+      { correct: 'İstanbul', incorrect: 'Atina' },
+    ]);
+    storage.write('oww-bank-edition', 5);
     const bank = new WordBank(storage, first);
     expect(bank.size).toBe(50);
     expect(bank.pairs[0]).toEqual(mine);
@@ -57,6 +61,14 @@ describe('WordBank', () => {
 
     bank.replace([mine]);
     expect(new WordBank(storage, first).pairs).toEqual([mine]);
+  });
+
+  it('leaves an English selection from before 1.8 as it was', () => {
+    const storage = new MemoryStorage();
+    const saved = [mine, { correct: 'Tea', incorrect: 'Coffee' }];
+    storage.write('oww-bank', saved);
+    storage.write('oww-bank-edition', 4);
+    expect(new WordBank(storage, first).pairs).toEqual(saved);
   });
 
   it('stays empty when its owner emptied it', () => {
