@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.8.2** | Bring back the English word bank. README screenshots with English words | [compare](https://github.com/celikgumusdag/odd-word-out/compare/d8b8042...f2d65f1) |
 | **1.8.1** | README screenshots with Turkish words | [compare](https://github.com/celikgumusdag/odd-word-out/compare/d1e8074...1ff09d0) |
 | **1.8.0** | Turkish word bank, and the imposter who knows their role also sees their word | [compare](https://github.com/celikgumusdag/odd-word-out/compare/17225c8...049b7ee) |
 | **1.7.1** | Show the imposter mode in the README screenshots | [compare](https://github.com/celikgumusdag/odd-word-out/compare/c4c7178...9c93672) |
